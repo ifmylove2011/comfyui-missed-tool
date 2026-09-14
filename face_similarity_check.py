@@ -44,6 +44,7 @@ class FaceRecSimilarityTopK:
         "report_text",
         "result_json"
     )
+    OUTPUT_IS_LIST = (True, True, True, True, True, True, True)
 
     FUNCTION = "run"
     CATEGORY = "Face Analysis"
@@ -136,10 +137,47 @@ class FaceRecSimilarityTopK:
             return 0.0
         return float(np.dot(a, b) / denom)
 
+    def _run_batch(self, image, source_dir, cache_dir, top_k):
+        """Score every image in an IMAGE batch while keeping the legacy ports."""
+        per_image = []
+        for index in range(image.shape[0]):
+            try:
+                per_image.append(self.run(image[index:index + 1], source_dir, cache_dir, top_k))
+            except Exception as exc:
+                reason = str(exc)
+                per_image.append((0.0, 0.0, 0.0, 0.0, "", f"[WARNING] {reason}",
+                                  json.dumps({"error": reason}, ensure_ascii=False)))
+        reports = []
+        details = []
+        for index, result in enumerate(per_image, 1):
+            reports.append(f"Image {index}:\n{result[5]}")
+            try:
+                details.append(json.loads(result[6]))
+            except (TypeError, json.JSONDecodeError):
+                details.append({"error": "Could not parse per-image result"})
+
+        # Existing FLOAT outputs remain scalar.  For a batch they represent the
+        # mean across all input images; the JSON and report retain each result.
+        metrics = [float(np.mean([result[index] for result in per_image])) for index in range(4)]
+        best_index = max(range(len(per_image)), key=lambda index: per_image[index][0])
+        best_match = per_image[best_index][4]
+        summary = {
+            "batch_size": len(per_image),
+            "aggregate": {
+                "top1_score": metrics[0],
+                "top5_avg": metrics[1],
+                "top5_min": metrics[2],
+                "global_avg": metrics[3],
+                "best_match": {"path": best_match, "image_index": best_index + 1},
+            },
+            "per_image": details,
+        }
+        return (*metrics, best_match, "\n\n".join(reports), json.dumps(summary, ensure_ascii=False, indent=2))
+
     # -------------------------
     # main
     # -------------------------
-    def run(self, image, source_dir, cache_dir, top_k):
+    def _run_single(self, image, source_dir, cache_dir, top_k):
 
         if not os.path.exists(source_dir):
             return self.empty_result("source_dir not found")
@@ -261,11 +299,21 @@ class FaceRecSimilarityTopK:
             json_str
         )
 
+    def run(self, image, source_dir, cache_dir, top_k):
+        """Return one aligned item per IMAGE batch element on every output."""
+        batch = image if torch.is_tensor(image) and image.ndim >= 4 else [image]
+        results = [self._run_single(batch[index:index + 1], source_dir, cache_dir, top_k)
+                   if torch.is_tensor(image) and image.ndim >= 4
+                   else self._run_single(image, source_dir, cache_dir, top_k)
+                   for index in range(len(batch))]
+        return tuple([result[output] for result in results] for output in range(7))
+
 
 
 class InsightFaceSimilarityTopK:
 
     _app = None
+    OUTPUT_IS_LIST = (True, True, True, True, True, True, True)
 
     @classmethod
     def get_app(cls):
@@ -319,6 +367,37 @@ class InsightFaceSimilarityTopK:
     def cosine(self, a, b):
         return float(np.dot(a, b))
 
+    def _run_batch(self, image, source_dir, cache_dir, top_k):
+        """Score each IMAGE batch element without changing the legacy ports."""
+        per_image = []
+        for index in range(image.shape[0]):
+            try:
+                per_image.append(self.run(image[index:index + 1], source_dir, cache_dir, top_k))
+            except Exception as exc:
+                reason = str(exc)
+                per_image.append((0.0, 0.0, 0.0, 0.0, "", f"[WARNING] {reason}",
+                                  json.dumps({"error": reason}, ensure_ascii=False)))
+        metrics = [float(np.mean([result[index] for result in per_image])) for index in range(4)]
+        best_index = max(range(len(per_image)), key=lambda index: per_image[index][0])
+        details, reports = [], []
+        for index, result in enumerate(per_image, 1):
+            reports.append(f"Image {index}:\n{result[5]}")
+            try:
+                details.append(json.loads(result[6]))
+            except (TypeError, json.JSONDecodeError):
+                details.append({"error": "Could not parse per-image result"})
+        summary = {
+            "batch_size": len(per_image),
+            "aggregate": {
+                "top1_score": metrics[0], "top5_avg": metrics[1],
+                "top5_min": metrics[2], "global_avg": metrics[3],
+                "best_match": {"path": per_image[best_index][4], "image_index": best_index + 1},
+            },
+            "per_image": details,
+        }
+        return (*metrics, per_image[best_index][4], "\n\n".join(reports),
+                json.dumps(summary, ensure_ascii=False, indent=2))
+
     def load_cache(self, path):
         return np.load(path)
 
@@ -329,18 +408,22 @@ class InsightFaceSimilarityTopK:
     # extract embedding (InsightFace)
     # -------------------------
     def get_embedding(self, app, img):
-        faces = app.get(img)
+        faces = app.get(np.ascontiguousarray(img[:, :, ::-1]))
         if len(faces) == 0:
             return None
 
         # 取最大脸（最稳定）
-        faces = sorted(faces, key=lambda x: x.bbox[2] * x.bbox[3], reverse=True)
+        faces = sorted(
+            faces,
+            key=lambda x: max(0.0, x.bbox[2] - x.bbox[0]) * max(0.0, x.bbox[3] - x.bbox[1]),
+            reverse=True,
+        )
         return faces[0].normed_embedding
 
     # -------------------------
     # main
     # -------------------------
-    def run(self, image, source_dir, cache_dir, top_k):
+    def _run_single(self, image, source_dir, cache_dir, top_k):
 
         os.makedirs(cache_dir, exist_ok=True)
 
@@ -475,6 +558,22 @@ class InsightFaceSimilarityTopK:
             json_str
         )
 
+    def run(self, image, source_dir, cache_dir, top_k):
+        """Return one aligned item per IMAGE batch element on every output."""
+        if torch.is_tensor(image) and image.ndim >= 4:
+            slices = [image[index:index + 1] for index in range(image.shape[0])]
+        else:
+            slices = [image]
+        results = []
+        for item in slices:
+            try:
+                results.append(self._run_single(item, source_dir, cache_dir, top_k))
+            except Exception as exc:
+                reason = str(exc)
+                results.append((0.0, 0.0, 0.0, 0.0, "", f"[WARNING] {reason}",
+                                json.dumps({"error": reason}, ensure_ascii=False)))
+        return tuple([result[output] for result in results] for output in range(7))
+
 
 class HybridFaceSimilarityTopK:
     """
@@ -484,6 +583,7 @@ class HybridFaceSimilarityTopK:
     """
 
     _app = None
+    OUTPUT_IS_LIST = (True, True, True, True, True, True, True, True)
 
     @classmethod
     def get_app(cls):
@@ -628,10 +728,46 @@ class HybridFaceSimilarityTopK:
         penalty = max(0.0, (1.0 - arc_score) * factor) if arc_score < threshold else 0.0
         return face_score, arc_score, face_score - penalty
 
+    def _run_batch(self, image, source_dir, cache_dir, top_k,
+                   arcface_penalty_threshold, penalty_factor):
+        """Score every IMAGE batch element while preserving the existing ports."""
+        per_image = []
+        for index in range(image.shape[0]):
+            try:
+                per_image.append(self.run(
+                    image[index:index + 1], source_dir, cache_dir, top_k,
+                    arcface_penalty_threshold, penalty_factor,
+                ))
+            except Exception as exc:
+                reason = str(exc)
+                per_image.append((0.0, 0.0, 0.0, 0.0, 0.0, "", f"[WARNING] {reason}",
+                                  json.dumps({"error": reason}, ensure_ascii=False)))
+        metrics = [float(np.mean([result[index] for result in per_image])) for index in range(5)]
+        best_index = max(range(len(per_image)), key=lambda index: per_image[index][0])
+        details, reports = [], []
+        for index, result in enumerate(per_image, 1):
+            reports.append(f"Image {index}:\n{result[6]}")
+            try:
+                details.append(json.loads(result[7]))
+            except (TypeError, json.JSONDecodeError):
+                details.append({"error": "Could not parse per-image result"})
+        summary = {
+            "batch_size": len(per_image),
+            "aggregate": {
+                "top1_hybrid_score": metrics[0], "top1_arc_score": metrics[1],
+                "top5_hybrid_avg": metrics[2], "top5_arc_avg": metrics[3],
+                "global_hybrid_avg": metrics[4],
+                "best_match": {"path": per_image[best_index][5], "image_index": best_index + 1},
+            },
+            "per_image": details,
+        }
+        return (*metrics, per_image[best_index][5], "\n\n".join(reports),
+                json.dumps(summary, ensure_ascii=False, indent=2))
+
     # -------------------------
     # main
     # -------------------------
-    def run(self, image, source_dir, cache_dir, top_k,
+    def _run_single(self, image, source_dir, cache_dir, top_k,
             arcface_penalty_threshold, penalty_factor):
 
         if not os.path.exists(source_dir):
@@ -767,6 +903,26 @@ class HybridFaceSimilarityTopK:
             json_str
         )
 
+    def run(self, image, source_dir, cache_dir, top_k,
+            arcface_penalty_threshold, penalty_factor):
+        """Return one aligned item per IMAGE batch element on every output."""
+        if torch.is_tensor(image) and image.ndim >= 4:
+            slices = [image[index:index + 1] for index in range(image.shape[0])]
+        else:
+            slices = [image]
+        results = []
+        for item in slices:
+            try:
+                results.append(self._run_single(
+                    item, source_dir, cache_dir, top_k,
+                    arcface_penalty_threshold, penalty_factor,
+                ))
+            except Exception as exc:
+                reason = str(exc)
+                results.append((0.0, 0.0, 0.0, 0.0, 0.0, "", f"[WARNING] {reason}",
+                                json.dumps({"error": reason}, ensure_ascii=False)))
+        return tuple([result[output] for result in results] for output in range(8))
+
 
 class FaceIdentitySimilarity:
     """Compare ComfyUI images with an identity centroid made from reference photos.
@@ -776,6 +932,8 @@ class FaceIdentitySimilarity:
     """
 
     _app = None
+    # Scalar/text outputs are one item per input image; face_crop is an IMAGE batch.
+    OUTPUT_IS_LIST = (True, True, True, True, False, True)
     _app_lock = threading.Lock()
     _inference_lock = threading.Lock()
     MODEL_NAME = "antelopev2"
@@ -1032,50 +1190,49 @@ class FaceIdentitySimilarity:
             canvas.paste(pil, ((256 - pil.width) // 2, (256 - pil.height) // 2))
             crops.append(np.asarray(canvas, dtype=np.float32) / 255.0)
 
-        result = {"similarity": float(np.mean([x["similarity"] for x in per_image])),
-                  "passed": bool(all(x["passed"] for x in per_image)),
-                  "best_match": max(per_image, key=lambda x: x["similarity"])["best_match"],
-                  "per_image": per_image, "reference_count": len(records),
-                  "removed_by_cleaning": removed, "skipped": skipped,
-                  "model": self.MODEL_NAME, "embedding_dimensions": 512,
-                  "execution_provider": "CUDAExecutionProvider", "similarity_metric": "cosine",
-                  "settings": {"top_k": int(top_k), "pass_threshold": pass_threshold,
-                                "outlier_threshold": outlier_threshold,
-                                "loo_threshold": loo_threshold, "clean_references": clean_references}}
-
-        valid_results = [item for item in per_image if "error" not in item]
-        if valid_results:
-            best_result = max(valid_results, key=lambda item: item["best_match_similarity"])
-            all_topk_scores = [entry["similarity"] for item in valid_results for entry in item["topk"]]
+        per_json, per_reports = [], []
+        for image_index, item in enumerate(per_image, 1):
+            payload = {
+                "image_index": image_index,
+                "reference_count": len(records),
+                "removed_by_cleaning": removed,
+                "skipped": skipped,
+                "model": self.MODEL_NAME,
+                "embedding_dimensions": 512,
+                "similarity_metric": "cosine",
+                "settings": {
+                    "top_k": int(top_k), "pass_threshold": pass_threshold,
+                    "outlier_threshold": outlier_threshold,
+                    "loo_threshold": loo_threshold, "clean_references": clean_references,
+                },
+                **item,
+            }
+            per_json.append(json.dumps(payload, ensure_ascii=False, indent=2))
+            if "error" in item:
+                per_reports.append(
+                    f"Similarity: 0.0000\nPassed: False\n\n{item['error']}"
+                )
+                continue
             report_lines = [
-                f"Final Similarity: {result['similarity']:.4f}",
-                f"Top1 Similarity: {best_result['best_match_similarity']:.4f}",
-                f"Top{int(top_k)} Avg Similarity: {float(np.mean(all_topk_scores)):.4f}",
+                f"Similarity: {item['similarity']:.4f}",
+                f"Passed: {item['passed']}",
+                f"Top1 Similarity: {item['best_match_similarity']:.4f}",
+                f"Top{int(top_k)} Avg Similarity: {item['topk_avg_similarity']:.4f}",
                 "",
-                f"Best Match: {best_result['best_match']}",
+                f"Best Match: {item['best_match']}",
                 "",
             ]
-            if len(valid_results) == 1:
-                report_lines.extend(
-                    f"{entry['rank']}. {entry['name']} -> {entry['similarity']:.4f}"
-                    for entry in valid_results[0]["topk"]
-                )
-            else:
-                for image_index, item in enumerate(valid_results, 1):
-                    report_lines.append(f"Image {image_index}:")
-                    report_lines.extend(
-                        f"{entry['rank']}. {entry['name']} -> {entry['similarity']:.4f}"
-                        for entry in item["topk"]
-                    )
-                    report_lines.append("")
-            report_text = "\n".join(report_lines).rstrip()
-        else:
-            report_text = (
-                f"Final Similarity: {result['similarity']:.4f}\n"
-                "Top1 Similarity: 0.0000\n"
-                f"Top{int(top_k)} Avg Similarity: 0.0000\n\n"
-                "Best Match: \n\nNo valid face detected."
+            report_lines.extend(
+                f"{entry['rank']}. {entry['name']} -> {entry['similarity']:.4f}"
+                for entry in item["topk"]
             )
-        return (result["similarity"], result["passed"], result["best_match"],
-                json.dumps(result, ensure_ascii=False, indent=2),
-                torch.from_numpy(np.stack(crops)), report_text)
+            per_reports.append("\n".join(report_lines))
+
+        return (
+            [item["similarity"] for item in per_image],
+            [item["passed"] for item in per_image],
+            [item["best_match"] for item in per_image],
+            per_json,
+            torch.from_numpy(np.stack(crops)),
+            per_reports,
+        )

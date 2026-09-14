@@ -1152,6 +1152,9 @@ class MissedXYPlotGrid:
     RETURN_TYPES = ("IMAGE", "IMAGE")
     RETURN_NAMES = ("grid", "cells_with_footer")
     FUNCTION = "compose"
+    # Compose one grid from the complete image/footer sequences instead of
+    # letting ComfyUI invoke this node once for every footer list item.
+    INPUT_IS_LIST = True
     CATEGORY = "missed tool/XY Plot"
     DESCRIPTION = (
         "Appends an optional footer IMAGE below each XY cell image, then rebuilds the grid. "
@@ -1168,6 +1171,28 @@ class MissedXYPlotGrid:
             )
         batch_per_cell = image_count // cell_count
         return [images[index * batch_per_cell] for index in range(cell_count)], batch_per_cell
+
+    @staticmethod
+    def _merge_image_inputs(value, name):
+        """Normalize an IMAGE input or ComfyUI list of IMAGE batches to one batch."""
+        if value is None:
+            return None
+        batches = value if isinstance(value, (list, tuple)) else [value]
+        batches = [MissedXYPlot._normalize_image_batch(batch) for batch in batches if batch is not None]
+        if not batches:
+            return None
+        return torch.cat(batches, dim=0)
+
+    @staticmethod
+    def _first_list_value(value, default=None):
+        """INPUT_IS_LIST wraps regular widget and object inputs in one-item lists."""
+        if value is None:
+            return default
+        while isinstance(value, (list, tuple)):
+            if not value:
+                return default
+            value = value[0]
+        return value
 
     @staticmethod
     def _select_footer_images(footer_images, cell_count, image_count, batch_per_cell):
@@ -1209,11 +1234,19 @@ class MissedXYPlotGrid:
         footer_images=None,
         common_info="",
     ):
-        images = MissedXYPlot._normalize_image_batch(images)
-        if footer_images is not None:
-            footer_images = MissedXYPlot._normalize_image_batch(footer_images)
-        x_axis = MissedXYPlot._axis_or_base(x_axis)
-        y_axis = MissedXYPlot._axis_or_base(y_axis)
+        images = self._merge_image_inputs(images, "images")
+        footer_images = self._merge_image_inputs(footer_images, "footer_images")
+        if images is None:
+            raise ValueError("images did not contain any IMAGE batches.")
+        grid_spacing = self._first_list_value(grid_spacing, 8)
+        footer_spacing = self._first_list_value(footer_spacing, 0)
+        label_font_size = self._first_list_value(label_font_size, 56)
+        show_axis_labels = self._first_list_value(show_axis_labels, True)
+        left_label_width = self._first_list_value(left_label_width, 240)
+        top_label_height = self._first_list_value(top_label_height, 120)
+        x_axis = MissedXYPlot._axis_or_base(self._first_list_value(x_axis))
+        y_axis = MissedXYPlot._axis_or_base(self._first_list_value(y_axis))
+        common_info = self._first_list_value(common_info, "")
         cell_count = len(x_axis["values"]) * len(y_axis["values"])
         selected, batch_per_cell = self._select_cell_images(images, cell_count)
         cells = [MissedXYPlot._tensor_to_pil(image) for image in selected]
