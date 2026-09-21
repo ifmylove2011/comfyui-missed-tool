@@ -2,6 +2,12 @@ const { app } = window.comfyAPI.app;
 
 const NODE_NAME = "MissedXYLoraAxis";
 const VERSION_PROPERTY = "missed_xy_lora_dynamic_version";
+// Dynamic widgets are not part of the server's object_info schema.  Some
+// frontend versions therefore truncate their widget values while switching
+// workflows (normally after the four static widgets).  Keep an explicit,
+// name-based copy in node properties so a picker never depends on its array
+// position in widgets_values.
+const PICKER_VALUES_PROPERTY = "missed_xy_lora_picker_values";
 const CURRENT_VERSION = 1;
 const LEGACY_PICKER_COUNT = 8;
 const MIN_PICKERS = 1;
@@ -28,6 +34,24 @@ function normalizeCount(value) {
     const parsed = Math.round(Number(value));
     if (!Number.isFinite(parsed)) return 4;
     return Math.max(MIN_PICKERS, Math.min(MAX_PICKERS, parsed));
+}
+
+function savedPickerValues(info) {
+    const values = info?.properties?.[PICKER_VALUES_PROPERTY];
+    if (!values || typeof values !== "object" || Array.isArray(values)) return {};
+    return Object.fromEntries(
+        Object.entries(values).filter(([name, value]) =>
+            pickerIndex(name) !== null && typeof value === "string"
+        )
+    );
+}
+
+function pickerValuesFromWidgets(node) {
+    return Object.fromEntries(
+        (node.widgets ?? [])
+            .filter((widget) => pickerIndex(widget.name) !== null)
+            .map((widget) => [widget.name, widget.value ?? "None"])
+    );
 }
 
 app.registerExtension({
@@ -119,6 +143,7 @@ app.registerExtension({
             }
 
             const configuredValues = configuredInfo?.widgets_values;
+            const cachedPickerValues = savedPickerValues(configuredInfo);
             const targetCount = Array.isArray(configuredValues)
                 ? normalizeCount(configuredValues[3])
                 : normalizeCount(
@@ -135,14 +160,30 @@ app.registerExtension({
             const namedPickerCount = namedPickerIndices.length
                 ? Math.max(...namedPickerIndices)
                 : 0;
+            const cachedPickerIndices = Object.keys(cachedPickerValues)
+                .map(pickerIndex)
+                .filter((index) => index !== null);
+            const cachedPickerCount = cachedPickerIndices.length
+                ? Math.max(...cachedPickerIndices)
+                : 0;
             const serializedPickerCount = namedPickerCount || (
                 Array.isArray(configuredValues) ? configuredValues.length - 4 : 0
             );
-            const storedPickerCount = Math.max(targetCount, serializedPickerCount);
+            const storedPickerCount = Math.max(
+                targetCount,
+                serializedPickerCount,
+                cachedPickerCount
+            );
             this._missedRebuildLoraPickers?.(storedPickerCount);
             const countWidget = this.widgets?.find((widget) => widget.name === "lora_count");
             if (countWidget) countWidget.value = targetCount;
             const result = originalOnConfigure?.call(this, configuredInfo);
+            // Apply the name-based copy after LiteGraph processes its positional
+            // values.  This also restores slots omitted by an older serializer.
+            for (const [name, value] of Object.entries(cachedPickerValues)) {
+                const widget = this.widgets?.find((candidate) => candidate.name === name);
+                if (widget) widget.value = value;
+            }
             this._missedRebuildLoraPickers?.(targetCount);
             return result;
         };
@@ -152,6 +193,7 @@ app.registerExtension({
             const result = originalOnSerialize?.apply(this, arguments);
             info.properties ??= {};
             info.properties[VERSION_PROPERTY] = CURRENT_VERSION;
+            info.properties[PICKER_VALUES_PROPERTY] = pickerValuesFromWidgets(this);
             return result;
         };
     },
