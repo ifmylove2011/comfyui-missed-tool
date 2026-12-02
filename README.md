@@ -14,10 +14,16 @@ pip install -r requirements.txt
 
 Restart ComfyUI and refresh the browser after installation or an update.
 
+The plugin also imports MediaPipe at startup. Its face geometry nodes require a MediaPipe build that provides the Python `mediapipe.solutions` API.
+
 ## Table of contents
 
+- [GirlsLike LoRA 按人名加载](#girlslike-lora-按人名加载)
 - [XY Plot for Z-Image / Krea 2](#xy-plot-for-z-image--krea-2)
 - [Image Queue Loader](#imagequeueloader)
+- [Text Regex Selector](#text-regex-selector)
+- [Image Sharpness Check](#image-sharpness-check)
+- [Face Tilt Check and Face Paste Position](#face-tilt-check-and-face-paste-position)
 - [Load Image Alpha](#loadimagealpha)
 - [TrimBG](#trimbg)
 - [TxtSave](#txtsave)
@@ -26,6 +32,16 @@ Restart ComfyUI and refresh the browser after installation or an update.
 - [LoRA Merge](#loramerge)
 - [Color Image Fill/Remove](#colorimagefillrm)
 - [Face Similarity Check](#facesimilaritycheck)
+
+## GirlsLike LoRA 按人名加载
+
+在 `missed-tool` 分类添加 **GirlsLike LoRA 按人名加载**。连接 `MODEL`，选择基础模型和人物，调整 `strength_model`，将输出的 `MODEL` 接到采样器。需要加载文本编码器权重时连接可选的 `CLIP`，并使用输出的 `CLIP` 编码提示词；未连接时 `strength_clip` 不生效。
+
+节点扫描 ComfyUI 的 `loras` 路径（含子目录和额外配置的路径），仅列出本地文件。支持 `girlslike_krea2_ch.safetensors`、`girlslike_zi_ch.safetensors`，以及图库中的 `girlslikezit_`、`girlslikeqweni_`、`girlslikeflux_` 前缀。先选择基础模型，再选择人物；基础模型选项用于筛选文件，输入的 MODEL 必须由工作流提供对应模型。
+
+人物显示为 `ChenHong | 陈红 [ch] — 文件路径`。`ch1` 等数字版本和不同子目录中的文件分别列出；未登记的缩写直接显示缩写。`lora_name` 输出实际选中的相对文件路径。没有匹配文件时会显示提示，执行时给出错误。
+
+`girlslike_names.json` 保存从图库 `GLOBAL_NAME_MAP` 提取的 173 条映射，可直接编辑以添加人物，不需要运行图库程序。添加 LoRA 后刷新节点定义（或重启 ComfyUI 并刷新页面）；修改人名映射后重启 ComfyUI。
 
 ## XY Plot for Z-Image / Krea 2
 
@@ -93,7 +109,8 @@ Connect the main node's `individual_images` to `images`, the rendered score/capt
 
 ### Example workflow
 
-[Download the complete Z-Image XY Plot with per-cell footer workflow](./assets/zimage_xyplot_with_footer.json).
+- [Z-Image XY Plot with per-cell footers](./workflows/zimage_xyplot_with_footer.json) compares LoRAs and seeds in a labeled grid.
+- [LoRA plot with AdaFace similarity](./workflows/loras_plot_face_similarity_check_adaface.json) compares LoRA outputs against reference faces. Set the reference directory to your own image collection before running.
 
 The example compares LoRAs and seeds, evaluates each generated image, renders the report as an image, and attaches it below the corresponding cell. Replace its local model, LoRA, font, and reference-directory values with paths available in your installation. The scoring/text-rendering portion also uses nodes outside this plugin, so ComfyUI may prompt you to install those dependencies.
 
@@ -101,9 +118,21 @@ The example compares LoRAs and seeds, evaluates each generated image, renders th
 
 ### ImageQueueLoader
 
-Load images in a queue and retrieve metadata such as the seed from generated images. Seeds can be retrieved sequentially during sequential execution.
+Choose `images` to load images and their generation metadata, or `txt` to read text files through the `text_content` output. The loader saves its position between runs. Change `reset_id` to restart the queue at the configured start index.
 
 ![Image Queue Loader](./assets/loadqueue.png)
+
+### Text Regex Selector
+
+Use `capture_regex` to extract text and `split_regex` to divide it into items. Choose sequential, random, indexed, or weighted selection and set `keep_count`. Connect `result` for the combined text or `selected_items` for the individual selections.
+
+### Image Sharpness Check
+
+Measure image sharpness with Laplacian variance, Tenengrad, or both. Adjust the thresholds using representative images and use `is_blurry` to filter results. The node also outputs the two numeric scores.
+
+### Face Tilt Check and Face Paste Position
+
+**Face Tilt Check** measures roll angle, face area in pixels, area ratio, and face center for each image in a batch. **Face Paste Position** uses source and target face geometry to calculate horizontal and vertical paste coordinates as percentages.
 
 ### LoadImagealpha
 
@@ -157,10 +186,12 @@ Replace or remove pixels of a selected color, useful when mask images are overla
 
 Compare an input face against images in a reference directory. The nodes return similarity scores, the best-matching filename, a readable Top-K report, and JSON results for downstream workflows. Reference embeddings are cached in `cache_dir` to speed up later runs.
 
-- **Face Similarity Check** uses `face_recognition` embeddings and cosine similarity.
-- **Face Similarity Check (Insight)** uses the InsightFace `buffalo_l` model.
-- **Face Similarity Check (Hybrid)** ranks with `face_recognition` similarity and applies an ArcFace penalty to obvious mismatches. Configure `arcface_penalty_threshold` and `penalty_factor` for stricter rejection.
-- **Face Identity Similarity (antelopev2)** builds a 512-dimensional identity centroid from `reference_dir`, can remove reference outliers, and returns `similarity`, `passed`, `best_match`, an aligned face crop, and a detailed report. This node requires the CUDA-enabled ONNX Runtime provider.
+- **Face Similarity TopK (dlib)** uses `face_recognition` embeddings and cosine similarity.
+- **Face Similarity TopK (ArcFace)** uses the InsightFace `buffalo_l` model.
+- **Face Similarity TopK (dlib + ArcFace)** ranks with `face_recognition` similarity and applies an ArcFace penalty to obvious mismatches. Configure `arcface_penalty_threshold` and `penalty_factor` for stricter rejection.
+- **Face Similarity TopK (AdaFace)** ranks individual references using IR-101 WebFace12M (default) or IR-50 WebFace4M.
+- **Face Identity Centroid (AdaFace)** compares each image to the normalized mean of the retained reference embeddings using the selected AdaFace model.
+- **Face Identity Centroid (ArcFace)** builds a 512-dimensional identity centroid from `reference_dir`, can remove reference outliers, and returns `similarity`, `passed`, `best_match`, an aligned face crop, and a detailed report. This node requires the CUDA-enabled ONNX Runtime provider.
 
 Set `source_dir` or `reference_dir` to a directory containing reference images. PNG, JPG, JPEG, WebP, and, where supported, BMP files are accepted. A clear, front-facing reference set generally produces the most stable results.
 

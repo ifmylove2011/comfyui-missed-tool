@@ -1,0 +1,3447 @@
+{
+  "id": "04a7d3c0-12ad-4b50-81a4-e1b2b1712159",
+  "revision": 0,
+  "last_node_id": 102,
+  "last_link_id": 514,
+  "nodes": [
+    {
+      "id": 68,
+      "type": "Text Multiline",
+      "pos": [
+        4656.512950154141,
+        613.7364370423417
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            123
+          ]
+        }
+      ],
+      "title": "全身弯腰",
+      "properties": {
+        "cnr_id": "pr-was-node-suite-comfyui-47064894",
+        "ver": "ea935d1044ae5a26efa54ebeb18fe9020af49a45",
+        "Node name for S&R": "Text Multiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        "一位身着精致红色蕾丝长裙的东方女性，她优雅地侧身倚靠在一架黑色钢琴上，身体微微前倾，右手轻抚琴键边缘，左手自然垂落于大腿旁，姿态柔美而充满张力；她的深色秀发被精心盘起，一侧别着一朵鲜艳夺目的红色羽毛状花饰，在昏暗环境中成为视觉焦点；她回眸凝视镜头，眼神清澈温柔中带着一丝神秘与自信，妆容精致细腻，唇色柔和，面部轮廓清晰，皮肤白皙如瓷；红色蕾丝裙装贴合身形，勾勒出曼妙曲线，裙摆从腰臀处流畅延展至地面，形成优雅弧线，蕾丝花纹繁复细腻，光影穿透其间，呈现出半透明质感；前景是光滑的黑色钢琴表面，反射出人物模糊倒影，增强空间纵深感；中景是女子身体主体与钢琴构成主要视觉区域，构图采用略微俯视角度拍摄，强化了人物的高贵气质与画面的稳定感；背景是古典中式室内环境，深棕色木质屏风、雕花窗棂与模糊的传统家具隐约可见，光线从窗外透入，在墙面与家具上投下斑驳光影，营造出沉静而富有历史感的空间氛围；整体构图以人物为中心，利用浅景深虚化背景，突出主体；视觉引导线由人物背部曲线自然延伸至钢琴与地面，引导观众视线聚焦于其姿态与服饰细节；光影运用柔和而富有层次，主光源来自人物左前方，照亮面部与肩部，右侧则略带阴影增加立体感；整体氛围浓郁典雅，带有东方古典美学韵味，同时融合现代摄影艺术表现手法，色彩以红黑为主调，对比强烈又和谐统一，传达出一种静谧、高贵、略带戏剧性的视觉情绪，仿佛置身于传统庭院中的私人雅集，既具日常业余设备拍摄的真实感，又不失专业级图像的精致与深度。",
+        true
+      ],
+      "widgets_values_named": {
+        "text": "一位身着精致红色蕾丝长裙的东方女性，她优雅地侧身倚靠在一架黑色钢琴上，身体微微前倾，右手轻抚琴键边缘，左手自然垂落于大腿旁，姿态柔美而充满张力；她的深色秀发被精心盘起，一侧别着一朵鲜艳夺目的红色羽毛状花饰，在昏暗环境中成为视觉焦点；她回眸凝视镜头，眼神清澈温柔中带着一丝神秘与自信，妆容精致细腻，唇色柔和，面部轮廓清晰，皮肤白皙如瓷；红色蕾丝裙装贴合身形，勾勒出曼妙曲线，裙摆从腰臀处流畅延展至地面，形成优雅弧线，蕾丝花纹繁复细腻，光影穿透其间，呈现出半透明质感；前景是光滑的黑色钢琴表面，反射出人物模糊倒影，增强空间纵深感；中景是女子身体主体与钢琴构成主要视觉区域，构图采用略微俯视角度拍摄，强化了人物的高贵气质与画面的稳定感；背景是古典中式室内环境，深棕色木质屏风、雕花窗棂与模糊的传统家具隐约可见，光线从窗外透入，在墙面与家具上投下斑驳光影，营造出沉静而富有历史感的空间氛围；整体构图以人物为中心，利用浅景深虚化背景，突出主体；视觉引导线由人物背部曲线自然延伸至钢琴与地面，引导观众视线聚焦于其姿态与服饰细节；光影运用柔和而富有层次，主光源来自人物左前方，照亮面部与肩部，右侧则略带阴影增加立体感；整体氛围浓郁典雅，带有东方古典美学韵味，同时融合现代摄影艺术表现手法，色彩以红黑为主调，对比强烈又和谐统一，传达出一种静谧、高贵、略带戏剧性的视觉情绪，仿佛置身于传统庭院中的私人雅集，既具日常业余设备拍摄的真实感，又不失专业级图像的精致与深度。",
+        "dynamic_prompts": true
+      }
+    },
+    {
+      "id": 71,
+      "type": "Text Multiline",
+      "pos": [
+        4160.069251270405,
+        373.946041918915
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            120
+          ]
+        }
+      ],
+      "title": "半身黑裙",
+      "properties": {
+        "cnr_id": "pr-was-node-suite-comfyui-47064894",
+        "ver": "ea935d1044ae5a26efa54ebeb18fe9020af49a45",
+        "Node name for S&R": "Text Multiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.6.2"
+        }
+      },
+      "widgets_values": [
+        "索尼 A7R5，110mm f/1.2 长焦镜头，RAW 实拍原图，8K 超清商业人像摄影，真实相机成像质感，保留皮肤细微绒毛、毛孔和自然肌理，拒绝厚重磨皮，24 岁东亚女性，中上半身特写，站在雨夜玻璃花房内，神态清冷安静，高级手机壁纸质感。\n整体设定：雨夜玻璃花房主题，现代写实人像，带轻微超现实氛围，透明玻璃、雨水、植物、金属框架构成真实空间，人物穿轻薄黑色纱质礼服，露肩和锁骨区域自然干净，整体克制、高级、不杂乱。\n面部细节：自然立体骨相，脸部线条柔和，拒绝网红锥子脸；冷灰调烟熏妆容，眼窝使用炭黑、银灰和少量雾蓝渐变晕染，眼尾微微拉长，妆容像被雨夜水汽打湿但不花妆；原生野生眉保留自然毛流；脸颊带一点冷白水光反射；唇妆为清透豆沙玻璃唇，唇面有细微湿润高光；完整保留面部绒毛、毛孔和自然皮肤纹路，拒绝磨皮假面；眼眸倒映玻璃窗外的雨夜灯光和植物影子。\n发型：黑色微湿长发，发尾自然垂落在肩前，部分发丝贴在颈侧和锁骨附近，表面有细腻水光；后方冷白轮廓光勾勒发丝边缘，发丝真实蓬松自然，拒绝假发僵硬质感。\n服饰设计：黑色半透纱质礼服，不规则斜肩剪裁，面料轻薄但不暴露，局部带透明水珠和细微银线纹理；肩部和胸口保持干净留白，服装材质与雨夜玻璃花房协调，不出现夸张科幻造型；裙摆有轻微垂坠感，像被雨水沾湿但不凌乱。\n配饰：细款银色水滴耳坠，脖颈佩戴极简银色细链，锁骨附近有一两颗细小水珠，配饰克制、清冷、不堆叠。\n灯光：主光源来自花房内部柔和冷白灯和窗外雨夜霓虹反光，人物脸部有自然明暗过渡，玻璃上的雨水形成细碎光斑，皮肤和发丝带轻微冷调高光，避免棚拍平光，避免过曝。\n场景背景：真实的雨夜玻璃花房，近处是带雨水的透明玻璃和黑色金属框架，玻璃上有清晰雨痕和水流，周围有深色植物、龟背竹、蕨类和白色小花，远处有模糊的冷白灯光和城市雨夜光斑，空间层次清楚但不杂乱；地面有少量积水和人物倒影，F1.2 浅景深，焦点锁定面部，背景适度虚化但能看出玻璃花房结构。\n动作神态：头部微微低下，视线看向侧下方，表情安静疏离，像在雨夜花房中短暂停留，氛围清冷、湿润、克制。\n画面质感：低饱和黑灰、冷白、雾蓝色调，细腻胶片颗粒，镜头色散，柔和暗角，电影级真实摄影质感，人物、玻璃、雨水、植物和灯光融合自然。",
+        true
+      ],
+      "widgets_values_named": {
+        "text": "索尼 A7R5，110mm f/1.2 长焦镜头，RAW 实拍原图，8K 超清商业人像摄影，真实相机成像质感，保留皮肤细微绒毛、毛孔和自然肌理，拒绝厚重磨皮，24 岁东亚女性，中上半身特写，站在雨夜玻璃花房内，神态清冷安静，高级手机壁纸质感。\n整体设定：雨夜玻璃花房主题，现代写实人像，带轻微超现实氛围，透明玻璃、雨水、植物、金属框架构成真实空间，人物穿轻薄黑色纱质礼服，露肩和锁骨区域自然干净，整体克制、高级、不杂乱。\n面部细节：自然立体骨相，脸部线条柔和，拒绝网红锥子脸；冷灰调烟熏妆容，眼窝使用炭黑、银灰和少量雾蓝渐变晕染，眼尾微微拉长，妆容像被雨夜水汽打湿但不花妆；原生野生眉保留自然毛流；脸颊带一点冷白水光反射；唇妆为清透豆沙玻璃唇，唇面有细微湿润高光；完整保留面部绒毛、毛孔和自然皮肤纹路，拒绝磨皮假面；眼眸倒映玻璃窗外的雨夜灯光和植物影子。\n发型：黑色微湿长发，发尾自然垂落在肩前，部分发丝贴在颈侧和锁骨附近，表面有细腻水光；后方冷白轮廓光勾勒发丝边缘，发丝真实蓬松自然，拒绝假发僵硬质感。\n服饰设计：黑色半透纱质礼服，不规则斜肩剪裁，面料轻薄但不暴露，局部带透明水珠和细微银线纹理；肩部和胸口保持干净留白，服装材质与雨夜玻璃花房协调，不出现夸张科幻造型；裙摆有轻微垂坠感，像被雨水沾湿但不凌乱。\n配饰：细款银色水滴耳坠，脖颈佩戴极简银色细链，锁骨附近有一两颗细小水珠，配饰克制、清冷、不堆叠。\n灯光：主光源来自花房内部柔和冷白灯和窗外雨夜霓虹反光，人物脸部有自然明暗过渡，玻璃上的雨水形成细碎光斑，皮肤和发丝带轻微冷调高光，避免棚拍平光，避免过曝。\n场景背景：真实的雨夜玻璃花房，近处是带雨水的透明玻璃和黑色金属框架，玻璃上有清晰雨痕和水流，周围有深色植物、龟背竹、蕨类和白色小花，远处有模糊的冷白灯光和城市雨夜光斑，空间层次清楚但不杂乱；地面有少量积水和人物倒影，F1.2 浅景深，焦点锁定面部，背景适度虚化但能看出玻璃花房结构。\n动作神态：头部微微低下，视线看向侧下方，表情安静疏离，像在雨夜花房中短暂停留，氛围清冷、湿润、克制。\n画面质感：低饱和黑灰、冷白、雾蓝色调，细腻胶片颗粒，镜头色散，柔和暗角，电影级真实摄影质感，人物、玻璃、雨水、植物和灯光融合自然。",
+        "dynamic_prompts": true
+      }
+    },
+    {
+      "id": 72,
+      "type": "Text Multiline",
+      "pos": [
+        4166.296454258702,
+        659.6056221595768
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            124
+          ]
+        }
+      ],
+      "title": "夜晚蹲姿",
+      "properties": {
+        "cnr_id": "pr-was-node-suite-comfyui-47064894",
+        "ver": "ea935d1044ae5a26efa54ebeb18fe9020af49a45",
+        "Node name for S&R": "Text Multiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        "一位年轻女性，在户外夜晚场景中，光线来自周围环境光，整体氛围偏暗但能清晰辨物。中景构图下，人物穿蓝色无袖亮片短裙，亮片在光线下有闪烁效果；脚踩透明带钻高跟凉鞋，钻饰反光明显。头发为黑色长直发，自然垂落肩头。姿势呈蹲姿，双腿弯曲，膝盖靠近地面，双手抓头发，身体重心稳定。脸部皮肤呈现自然光泽，眼神看向镜头方向，神态自然。背景是石柱（表面纹理清晰）、铁栅栏（有锈迹）、地面（反光）。整体在夜晚光线下，亮片闪烁、凉鞋透明质感、头发垂落动态、石柱纹理、铁栅栏锈迹、地面反光等细节高度还原，呈现真实质感。",
+        true
+      ],
+      "widgets_values_named": {
+        "text": "一位年轻女性，在户外夜晚场景中，光线来自周围环境光，整体氛围偏暗但能清晰辨物。中景构图下，人物穿蓝色无袖亮片短裙，亮片在光线下有闪烁效果；脚踩透明带钻高跟凉鞋，钻饰反光明显。头发为黑色长直发，自然垂落肩头。姿势呈蹲姿，双腿弯曲，膝盖靠近地面，双手抓头发，身体重心稳定。脸部皮肤呈现自然光泽，眼神看向镜头方向，神态自然。背景是石柱（表面纹理清晰）、铁栅栏（有锈迹）、地面（反光）。整体在夜晚光线下，亮片闪烁、凉鞋透明质感、头发垂落动态、石柱纹理、铁栅栏锈迹、地面反光等细节高度还原，呈现真实质感。",
+        "dynamic_prompts": true
+      }
+    },
+    {
+      "id": 74,
+      "type": "Text Multiline",
+      "pos": [
+        3688.5530560988846,
+        -48.835150941273014
+      ],
+      "size": [
+        407.24627364016715,
+        115.13395974898447
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            115
+          ]
+        }
+      ],
+      "title": "草帽",
+      "properties": {
+        "cnr_id": "pr-was-node-suite-comfyui-47064894",
+        "ver": "ea935d1044ae5a26efa54ebeb18fe9020af49a45",
+        "Node name for S&R": "Text Multiline",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "text": true
+          },
+          "version": "7.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "一位年轻女性戴着宽边草帽，微风轻拂，发丝在阳光下微微飘动，她闭着一只眼睛，嘴角带着温柔的笑意，呈现出自然放松的状态，深棕色长发编成两条麻花辫垂在胸前，草帽边缘粗糙的编织纹理清晰可见，帽檐投下柔和的阴影，她身穿浅色针织上衣，领口和袖口细节精致，背景是晴朗的蓝天和几片翠绿的松树枝叶，构图采用低角度仰拍，人物占据画面中心偏上位置，形成强烈的视觉引导，突出人物面部表情与整体姿态，光线来自正上方略偏一侧，明亮而柔和，高光集中在脸部和草帽边缘，阴影过渡自然，营造出温暖明媚的夏日氛围，色彩以蓝、白、棕为主调，清新自然，画面质感细腻，带有轻微的胶片颗粒感和真实光影层次，仿佛用日常便携相机拍摄的瞬间抓拍，充满生活气息与青春活力",
+        true
+      ],
+      "widgets_values_named": {
+        "text": "一位年轻女性戴着宽边草帽，微风轻拂，发丝在阳光下微微飘动，她闭着一只眼睛，嘴角带着温柔的笑意，呈现出自然放松的状态，深棕色长发编成两条麻花辫垂在胸前，草帽边缘粗糙的编织纹理清晰可见，帽檐投下柔和的阴影，她身穿浅色针织上衣，领口和袖口细节精致，背景是晴朗的蓝天和几片翠绿的松树枝叶，构图采用低角度仰拍，人物占据画面中心偏上位置，形成强烈的视觉引导，突出人物面部表情与整体姿态，光线来自正上方略偏一侧，明亮而柔和，高光集中在脸部和草帽边缘，阴影过渡自然，营造出温暖明媚的夏日氛围，色彩以蓝、白、棕为主调，清新自然，画面质感细腻，带有轻微的胶片颗粒感和真实光影层次，仿佛用日常便携相机拍摄的瞬间抓拍，充满生活气息与青春活力",
+        "dynamic_prompts": true
+      }
+    },
+    {
+      "id": 76,
+      "type": "Text Multiline",
+      "pos": [
+        3666.783824419297,
+        914.9297715935885
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            125
+          ]
+        }
+      ],
+      "title": "水中半身",
+      "properties": {
+        "cnr_id": "pr-was-node-suite-comfyui-47064894",
+        "ver": "ea935d1044ae5a26efa54ebeb18fe9020af49a45",
+        "Node name for S&R": "Text Multiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        "【主体】20岁年轻女子，面部朝向镜头，头部轻微右倾，嘴唇微张，目光直视，鼻梁挺直，皮肤光滑，发丝自然垂落。\n\n【摄影技术参数】景别：近景，仅含面部至肩部上沿；拍摄角度：平视，视线与镜头平齐。\n\n【人物特征】身材纤细，腰臀比明显，臀部圆润饱满，胸部轻微隆起；发型：洛丽塔卷发，发丝呈自然波浪卷曲，发尾微翘，发色为深棕，发量丰盈，无碎发遮挡面部；妆容：眼影为浅灰棕色渐变，眼线为细黑线，睫毛自然浓密，口红为裸粉色调；首饰：头饰为古典鬏髻，发髻盘绕于头顶，无垂坠装饰。\n\n【服装】大类：现代日常装；子类：休闲裤，上身未着衣，仅以肩带滑落方式露出锁骨与上胸区域，肩带为细黑色弹性材质，无其他衣物覆盖躯干。\n\n【裸露程度】暴露部位范围：高度裸露，关键部位由光影与肩带遮掩；服装诱导效果：层叠半露，肩带滑落，锁骨与上胸显露。\n\n【人物姿势】身体姿态：水中漂浮，上半身浮于水面，头部略抬，身体呈自然放松状态；局部互动：手扶膝盖，身体前倾，膝盖浸入水中，手部自然弯曲，指尖朝上。\n\n【背景与环境】场景类型：养蜂场；天气状态：晴天，阳光直射水面，水面反光强烈；情境氛围：欲望暗示；背景细节：水面波纹清晰，远处可见蜂箱排列，背景无遮挡物，水面倒影清晰。\n\n【光影系统】光源类型：日光，为正午直射光；光线类型：边缘光，肩部与锁骨轮廓被高光勾勒；色调风格：高饱和，水面与肤色对比强烈，整体画面色彩鲜明。",
+        true
+      ],
+      "widgets_values_named": {
+        "text": "【主体】20岁年轻女子，面部朝向镜头，头部轻微右倾，嘴唇微张，目光直视，鼻梁挺直，皮肤光滑，发丝自然垂落。\n\n【摄影技术参数】景别：近景，仅含面部至肩部上沿；拍摄角度：平视，视线与镜头平齐。\n\n【人物特征】身材纤细，腰臀比明显，臀部圆润饱满，胸部轻微隆起；发型：洛丽塔卷发，发丝呈自然波浪卷曲，发尾微翘，发色为深棕，发量丰盈，无碎发遮挡面部；妆容：眼影为浅灰棕色渐变，眼线为细黑线，睫毛自然浓密，口红为裸粉色调；首饰：头饰为古典鬏髻，发髻盘绕于头顶，无垂坠装饰。\n\n【服装】大类：现代日常装；子类：休闲裤，上身未着衣，仅以肩带滑落方式露出锁骨与上胸区域，肩带为细黑色弹性材质，无其他衣物覆盖躯干。\n\n【裸露程度】暴露部位范围：高度裸露，关键部位由光影与肩带遮掩；服装诱导效果：层叠半露，肩带滑落，锁骨与上胸显露。\n\n【人物姿势】身体姿态：水中漂浮，上半身浮于水面，头部略抬，身体呈自然放松状态；局部互动：手扶膝盖，身体前倾，膝盖浸入水中，手部自然弯曲，指尖朝上。\n\n【背景与环境】场景类型：养蜂场；天气状态：晴天，阳光直射水面，水面反光强烈；情境氛围：欲望暗示；背景细节：水面波纹清晰，远处可见蜂箱排列，背景无遮挡物，水面倒影清晰。\n\n【光影系统】光源类型：日光，为正午直射光；光线类型：边缘光，肩部与锁骨轮廓被高光勾勒；色调风格：高饱和，水面与肤色对比强烈，整体画面色彩鲜明。",
+        "dynamic_prompts": true
+      }
+    },
+    {
+      "id": 77,
+      "type": "Text Multiline",
+      "pos": [
+        3676.9904080505485,
+        602.6590662896117
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            119
+          ]
+        }
+      ],
+      "title": "倚门",
+      "properties": {
+        "cnr_id": "pr-was-node-suite-comfyui-47064894",
+        "ver": "ea935d1044ae5a26efa54ebeb18fe9020af49a45",
+        "Node name for S&R": "Text Multiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.6.2"
+        }
+      },
+      "widgets_values": [
+        "一位年轻女性侧身倚靠在木质门框旁，黑色长发自然垂落，发丝柔顺有光泽，面部轮廓清晰，眼神平静而专注地望向镜头，红唇微启，妆容精致自然，皮肤白皙细腻，整体气质温婉优雅，身穿一件黑白花纹的针织开衫，内搭白色紧身背心，下着浅蓝色破洞牛仔裤，右手轻扶门框，手指修长，指甲修剪整齐，佩戴一条简约银色项链，画面主体位于中景偏左位置，构图采用三分法，人物占据画面主要部分，背景为室内环境，模糊处理的深灰色墙面和木质结构营造出空间层次感，光线柔和均匀，来自前方偏左侧，形成自然的阴影过渡，突出人物面部与身体线条，整体氛围宁静温馨，具有日常生活中业余相机拍摄的真实质感，光影细腻，色彩饱和度适中，细节丰富，呈现出一种生活化、真实感强的视觉效果。",
+        true
+      ],
+      "widgets_values_named": {
+        "text": "一位年轻女性侧身倚靠在木质门框旁，黑色长发自然垂落，发丝柔顺有光泽，面部轮廓清晰，眼神平静而专注地望向镜头，红唇微启，妆容精致自然，皮肤白皙细腻，整体气质温婉优雅，身穿一件黑白花纹的针织开衫，内搭白色紧身背心，下着浅蓝色破洞牛仔裤，右手轻扶门框，手指修长，指甲修剪整齐，佩戴一条简约银色项链，画面主体位于中景偏左位置，构图采用三分法，人物占据画面主要部分，背景为室内环境，模糊处理的深灰色墙面和木质结构营造出空间层次感，光线柔和均匀，来自前方偏左侧，形成自然的阴影过渡，突出人物面部与身体线条，整体氛围宁静温馨，具有日常生活中业余相机拍摄的真实质感，光影细腻，色彩饱和度适中，细节丰富，呈现出一种生活化、真实感强的视觉效果。",
+        "dynamic_prompts": true
+      }
+    },
+    {
+      "id": 78,
+      "type": "Text Multiline",
+      "pos": [
+        3658.1773986910957,
+        349.46074743320304
+      ],
+      "size": [
+        417.61676025390625,
+        180.4258270263672
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            118
+          ]
+        }
+      ],
+      "title": "旗袍",
+      "properties": {
+        "cnr_id": "pr-was-node-suite-comfyui-47064894",
+        "ver": "ea935d1044ae5a26efa54ebeb18fe9020af49a45",
+        "Node name for S&R": "Text Multiline",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "text": true
+          },
+          "version": "7.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "一位年轻女性身着黑色金丝刺绣旗袍，立于春日樱花树下，她乌黑的长发盘成典雅的发髻，发间点缀着小巧的白色花朵发饰，面容清秀，皮肤白皙细腻，唇色淡红，眼神温柔地望向镜头，嘴角微扬，流露出含蓄而优雅的微笑，旗袍为修身剪裁，短袖设计，高领盘扣，金色花卉图案沿肩部、胸前、腰部及裙摆延伸，呈现出精致的传统工艺美感，衣料质感光滑，带有丝绸般的光泽与褶皱细节，她的双手自然交叠于身前，姿态端庄，身体微微侧转，展现出优美的曲线，前景是几枝盛开的粉色樱花，花瓣轻盈，花蕊微黄，枝条自然伸展，部分遮挡画面边缘，形成柔和的框架效果，中景是女子清晰的全身轮廓，背景是模糊的樱花林，粉红色的花海层层叠叠，虚化处理营造出梦幻的纵深感，树木枝干呈深褐色，交错纵横，地面隐约可见一条浅色石板小径蜿蜒向前，整体构图采用中心对称式布局，人物居中偏左，视觉焦点集中于女性面部与旗袍细节，引导线由前景树枝和背景小径共同构成，将视线引向主体，光影来自柔和的漫射光，仿佛清晨或傍晚的自然光，光线从左上方洒落，在人物脸颊、颈部和旗袍表面形成细腻的高光过渡，阴影柔和不突兀，整体色调以黑、金、粉为主，对比鲜明又和谐统一，营造出静谧、温婉、诗意的东方美学氛围，画面质感接近高分辨率相机拍摄，具有轻微的胶片颗粒感和真实镜头景深效果，色彩饱和度适中，细节丰富，层次分明，仿佛是一幅用专业摄影设备在春日公园拍摄的真实写照，兼具艺术性与生活气息，呈现出一种既古典又现代的审美意境",
+        true
+      ],
+      "widgets_values_named": {
+        "text": "一位年轻女性身着黑色金丝刺绣旗袍，立于春日樱花树下，她乌黑的长发盘成典雅的发髻，发间点缀着小巧的白色花朵发饰，面容清秀，皮肤白皙细腻，唇色淡红，眼神温柔地望向镜头，嘴角微扬，流露出含蓄而优雅的微笑，旗袍为修身剪裁，短袖设计，高领盘扣，金色花卉图案沿肩部、胸前、腰部及裙摆延伸，呈现出精致的传统工艺美感，衣料质感光滑，带有丝绸般的光泽与褶皱细节，她的双手自然交叠于身前，姿态端庄，身体微微侧转，展现出优美的曲线，前景是几枝盛开的粉色樱花，花瓣轻盈，花蕊微黄，枝条自然伸展，部分遮挡画面边缘，形成柔和的框架效果，中景是女子清晰的全身轮廓，背景是模糊的樱花林，粉红色的花海层层叠叠，虚化处理营造出梦幻的纵深感，树木枝干呈深褐色，交错纵横，地面隐约可见一条浅色石板小径蜿蜒向前，整体构图采用中心对称式布局，人物居中偏左，视觉焦点集中于女性面部与旗袍细节，引导线由前景树枝和背景小径共同构成，将视线引向主体，光影来自柔和的漫射光，仿佛清晨或傍晚的自然光，光线从左上方洒落，在人物脸颊、颈部和旗袍表面形成细腻的高光过渡，阴影柔和不突兀，整体色调以黑、金、粉为主，对比鲜明又和谐统一，营造出静谧、温婉、诗意的东方美学氛围，画面质感接近高分辨率相机拍摄，具有轻微的胶片颗粒感和真实镜头景深效果，色彩饱和度适中，细节丰富，层次分明，仿佛是一幅用专业摄影设备在春日公园拍摄的真实写照，兼具艺术性与生活气息，呈现出一种既古典又现代的审美意境",
+        "dynamic_prompts": true
+      }
+    },
+    {
+      "id": 80,
+      "type": "Text Multiline",
+      "pos": [
+        3682.6404738579195,
+        -230.67440224005628
+      ],
+      "size": [
+        398.56341116721615,
+        145.5226115717457
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            112
+          ]
+        }
+      ],
+      "title": "中景白衣",
+      "properties": {
+        "cnr_id": "pr-was-node-suite-comfyui-47064894",
+        "ver": "ea935d1044ae5a26efa54ebeb18fe9020af49a45",
+        "Node name for S&R": "Text Multiline",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "text": true
+          },
+          "version": "7.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "A young woman sits on a light green wooden storage box outdoors. She has long, smooth black hair that falls naturally over her shoulders, with softly curled strands catching a gentle sheen in the sunlight. She wears a blue-green gradient silk camisole with a subtle sheen, giving it a moist, lustrous texture, layered with a black and white striped knit cardigan, the sleeves casually rolled up to her elbows, revealing her slender arms. Her lower half is dressed in a high-waisted, cream-colored pleated mini skirt that flows gracefully, cinched with a black leather belt that defines her slender waist. She is wearing brown lace-up Martin boots with a smooth, textured finish, the shaft of medium height, with light-colored socks visible inside for a layered look. Her posture is elegant and relaxed, with her legs crossed, one foot firmly planted on the ground while the other rests lightly on the edge of the box. Her hands are placed naturally at her sides, her left hand slightly raised and her right hand gently resting on the storage box. She looks at the camera with a calm and focused gaze, her clear and deep eyes and slightly parted lips conveying a touch of languor and contemplation, as if immersed in a quiet afternoon. On top of the storage box sits a pink vintage record player with a rounded design, its lid open to reveal the turntable and tonearm, alongside a red record. The player's surface shows slight wear, adding a touch of nostalgia. The background is dense evergreen shrubbery, with abundant foliage displaying rich green tones in the sunlight; some areas are bright and translucent where the light penetrates, while others are in soft shadow, creating a natural transition of light and dark. The ground is covered with grass and scattered wildflowers, the blades gently swaying in the breeze, and a few rays of sunlight filter through the gaps in the leaves, casting dappled shadows on the figure and the ground. The composition uses a centrally symmetrical layout, with the subject positioned slightly to the left of the center. The viewer's gaze is guided from the foreground record player and storage box up to the subject's face, then down to the details of her legs and shoes, creating a visual flow from bottom to top and near to far. The color palette is dominated by green, accented with blue, pink, and brown, with a fresh and soft tone evoking a summer atmosphere. The lighting is delicate, with sunlight coming from the upper right, creating distinct side-lighting that illuminates the right side of her face and body, while the left side is in soft shadow, enhancing the three-dimensionality and spatial depth. The leaves in the background also show a textured interplay of light and shadow due to the angle of the light. The entire scene is tranquil and peaceful, full of youthful vitality and an artistic spirit, like a high-quality portrait taken with a professional camera, yet retaining the natural authenticity of everyday life. The image has a clear texture and rich details, with visible skin texture, clothing wrinkles, leather sheen, and plant veins, possessing a strong cinematic and artistic expression, like a classic shot from an independent film, leaving a lasting impression.",
+        true
+      ],
+      "widgets_values_named": {
+        "text": "A young woman sits on a light green wooden storage box outdoors. She has long, smooth black hair that falls naturally over her shoulders, with softly curled strands catching a gentle sheen in the sunlight. She wears a blue-green gradient silk camisole with a subtle sheen, giving it a moist, lustrous texture, layered with a black and white striped knit cardigan, the sleeves casually rolled up to her elbows, revealing her slender arms. Her lower half is dressed in a high-waisted, cream-colored pleated mini skirt that flows gracefully, cinched with a black leather belt that defines her slender waist. She is wearing brown lace-up Martin boots with a smooth, textured finish, the shaft of medium height, with light-colored socks visible inside for a layered look. Her posture is elegant and relaxed, with her legs crossed, one foot firmly planted on the ground while the other rests lightly on the edge of the box. Her hands are placed naturally at her sides, her left hand slightly raised and her right hand gently resting on the storage box. She looks at the camera with a calm and focused gaze, her clear and deep eyes and slightly parted lips conveying a touch of languor and contemplation, as if immersed in a quiet afternoon. On top of the storage box sits a pink vintage record player with a rounded design, its lid open to reveal the turntable and tonearm, alongside a red record. The player's surface shows slight wear, adding a touch of nostalgia. The background is dense evergreen shrubbery, with abundant foliage displaying rich green tones in the sunlight; some areas are bright and translucent where the light penetrates, while others are in soft shadow, creating a natural transition of light and dark. The ground is covered with grass and scattered wildflowers, the blades gently swaying in the breeze, and a few rays of sunlight filter through the gaps in the leaves, casting dappled shadows on the figure and the ground. The composition uses a centrally symmetrical layout, with the subject positioned slightly to the left of the center. The viewer's gaze is guided from the foreground record player and storage box up to the subject's face, then down to the details of her legs and shoes, creating a visual flow from bottom to top and near to far. The color palette is dominated by green, accented with blue, pink, and brown, with a fresh and soft tone evoking a summer atmosphere. The lighting is delicate, with sunlight coming from the upper right, creating distinct side-lighting that illuminates the right side of her face and body, while the left side is in soft shadow, enhancing the three-dimensionality and spatial depth. The leaves in the background also show a textured interplay of light and shadow due to the angle of the light. The entire scene is tranquil and peaceful, full of youthful vitality and an artistic spirit, like a high-quality portrait taken with a professional camera, yet retaining the natural authenticity of everyday life. The image has a clear texture and rich details, with visible skin texture, clothing wrinkles, leather sheen, and plant veins, possessing a strong cinematic and artistic expression, like a classic shot from an independent film, leaving a lasting impression.",
+        "dynamic_prompts": true
+      }
+    },
+    {
+      "id": 81,
+      "type": "Text Multiline",
+      "pos": [
+        3240.773562933401,
+        35.2147367660708
+      ],
+      "size": [
+        388.0069580078125,
+        180.9898223876953
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            114
+          ]
+        }
+      ],
+      "title": "紫裙",
+      "properties": {
+        "cnr_id": "pr-was-node-suite-comfyui-47064894",
+        "ver": "ea935d1044ae5a26efa54ebeb18fe9020af49a45",
+        "Node name for S&R": "Text Multiline",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "text": true
+          },
+          "version": "7.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "This photograph features a young Asian woman with a delicate, ethereal beauty. She has a fair complexion and is dressed in an elegant, strapless lavender gown adorned with large, realistic rose embellishments. Her dark hair is styled in a sophisticated updo, decorated with small, ornate hair clips. She stands against a textured, beige wall, with a soft, natural light illuminating her face, creating a serene and contemplative mood. The image employs the rule of thirds, placing her face and shoulders in the upper third, drawing attention to her poised expression and intricate gown. The background is slightly blurred, emphasizing her as the focal point.",
+        true
+      ],
+      "widgets_values_named": {
+        "text": "This photograph features a young Asian woman with a delicate, ethereal beauty. She has a fair complexion and is dressed in an elegant, strapless lavender gown adorned with large, realistic rose embellishments. Her dark hair is styled in a sophisticated updo, decorated with small, ornate hair clips. She stands against a textured, beige wall, with a soft, natural light illuminating her face, creating a serene and contemplative mood. The image employs the rule of thirds, placing her face and shoulders in the upper third, drawing attention to her poised expression and intricate gown. The background is slightly blurred, emphasizing her as the focal point.",
+        "dynamic_prompts": true
+      }
+    },
+    {
+      "id": 82,
+      "type": "Text Multiline",
+      "pos": [
+        3256.7874631488457,
+        -230.65447561751398
+      ],
+      "size": [
+        386.5362854003906,
+        169.22467041015625
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            113
+          ]
+        }
+      ],
+      "title": "夜景动作",
+      "properties": {
+        "cnr_id": "pr-was-node-suite-comfyui-47064894",
+        "ver": "ea935d1044ae5a26efa54ebeb18fe9020af49a45",
+        "Node name for S&R": "Text Multiline",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "text": true
+          },
+          "version": "7.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "一位年轻女性，在夜晚城市街道场景中，混合光源营造出霓虹灯光环境。采用侧面低角度构图，人物坐在金属栏杆上，身体侧对镜头。穿着白色短袖T恤，外搭黑色宽松外套（外套肩部位置有自然褶皱，下摆随坐姿垂落），下着浅色短裤，脚穿白色运动鞋。头发为黑色丸子头造型，几缕细碎发丝垂落在脸颊旁。左腿弯曲踩在栏杆底座，右腿自然下垂，右手扶住栏杆，左手轻搭在右腿上，身体微微后倾。脸部转向镜头方向，眼神看向镜头，皮肤在夜光下呈现自然光泽与细腻质感（可见毛孔细节）。背景是繁华街道：近景路面有车辆行驶轨迹光；中景模糊的行人身影；远景是林立的高楼与大面积霓虹广告牌（色彩绚丽，灯光有明暗层次），远处路灯散发暖黄色光晕。整体在混合光源下，衣物褶皱、发丝细节、金属栏杆反光、背景霓虹色彩与光晕效果等高度还原，呈现真实城市夜景质感。",
+        true
+      ],
+      "widgets_values_named": {
+        "text": "一位年轻女性，在夜晚城市街道场景中，混合光源营造出霓虹灯光环境。采用侧面低角度构图，人物坐在金属栏杆上，身体侧对镜头。穿着白色短袖T恤，外搭黑色宽松外套（外套肩部位置有自然褶皱，下摆随坐姿垂落），下着浅色短裤，脚穿白色运动鞋。头发为黑色丸子头造型，几缕细碎发丝垂落在脸颊旁。左腿弯曲踩在栏杆底座，右腿自然下垂，右手扶住栏杆，左手轻搭在右腿上，身体微微后倾。脸部转向镜头方向，眼神看向镜头，皮肤在夜光下呈现自然光泽与细腻质感（可见毛孔细节）。背景是繁华街道：近景路面有车辆行驶轨迹光；中景模糊的行人身影；远景是林立的高楼与大面积霓虹广告牌（色彩绚丽，灯光有明暗层次），远处路灯散发暖黄色光晕。整体在混合光源下，衣物褶皱、发丝细节、金属栏杆反光、背景霓虹色彩与光晕效果等高度还原，呈现真实城市夜景质感。",
+        "dynamic_prompts": true
+      }
+    },
+    {
+      "id": 83,
+      "type": "Text Multiline",
+      "pos": [
+        3203.108749403369,
+        346.0869001735215
+      ],
+      "size": [
+        417.61676025390625,
+        180.4258270263672
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            117
+          ]
+        }
+      ],
+      "title": "毛绒玩偶",
+      "properties": {
+        "cnr_id": "pr-was-node-suite-comfyui-47064894",
+        "ver": "ea935d1044ae5a26efa54ebeb18fe9020af49a45",
+        "Node name for S&R": "Text Multiline",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "text": true
+          },
+          "version": "7.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "一位年轻女性在户外自拍，她有着深棕色的微卷短发，自然垂落在脸颊两侧，皮肤白皙细腻，妆容精致自然，眼影柔和，唇色为温暖的珊瑚红，眼神明亮清澈，带着一丝俏皮与温柔，微微侧头看向镜头，嘴角轻扬，呈现出亲切而略带羞涩的笑容，身穿一件贴身的浅紫色短袖T恤，面料带有轻微光泽感，凸显出身体曲线，肩上斜挎着一条米白色细肩带包，背景是一个巨大的米色毛绒熊玩偶，头部和身体占据画面右侧大部分空间，表面柔软蓬松，有简单的黑色缝线勾勒出闭合的眼睛和微笑的嘴巴，玩偶身上还别着一枚彩色的韩文徽章，上方可见绿色金属结构的棚架和一块写有“DREAM STUDIO”字样的招牌，整体场景位于一个开放式的商业或娱乐场所，光线为自然日光，柔和均匀，从左前方照射，在人物面部和玩偶表面形成微妙的高光和阴影，构图采用近景特写，人物占据画面左侧，玩偶在右侧形成视觉平衡，利用玩偶的体积感和色彩对比增强画面趣味性，视角略微俯视，营造出轻松随意的生活化氛围，色调以暖黄、浅紫、米白为主，搭配绿色点缀，整体氛围温馨活泼，充满日常生活的亲和力，具有真实拍摄质感，仿佛用普通手机随手捕捉的瞬间，细节丰富，光影自然，层次分明，呈现出一种既真实又略带艺术美感的街头自拍风格",
+        true
+      ],
+      "widgets_values_named": {
+        "text": "一位年轻女性在户外自拍，她有着深棕色的微卷短发，自然垂落在脸颊两侧，皮肤白皙细腻，妆容精致自然，眼影柔和，唇色为温暖的珊瑚红，眼神明亮清澈，带着一丝俏皮与温柔，微微侧头看向镜头，嘴角轻扬，呈现出亲切而略带羞涩的笑容，身穿一件贴身的浅紫色短袖T恤，面料带有轻微光泽感，凸显出身体曲线，肩上斜挎着一条米白色细肩带包，背景是一个巨大的米色毛绒熊玩偶，头部和身体占据画面右侧大部分空间，表面柔软蓬松，有简单的黑色缝线勾勒出闭合的眼睛和微笑的嘴巴，玩偶身上还别着一枚彩色的韩文徽章，上方可见绿色金属结构的棚架和一块写有“DREAM STUDIO”字样的招牌，整体场景位于一个开放式的商业或娱乐场所，光线为自然日光，柔和均匀，从左前方照射，在人物面部和玩偶表面形成微妙的高光和阴影，构图采用近景特写，人物占据画面左侧，玩偶在右侧形成视觉平衡，利用玩偶的体积感和色彩对比增强画面趣味性，视角略微俯视，营造出轻松随意的生活化氛围，色调以暖黄、浅紫、米白为主，搭配绿色点缀，整体氛围温馨活泼，充满日常生活的亲和力，具有真实拍摄质感，仿佛用普通手机随手捕捉的瞬间，细节丰富，光影自然，层次分明，呈现出一种既真实又略带艺术美感的街头自拍风格",
+        "dynamic_prompts": true
+      }
+    },
+    {
+      "id": 84,
+      "type": "Text Multiline",
+      "pos": [
+        3201.132834569138,
+        632.4611533820589
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            121
+          ]
+        }
+      ],
+      "title": "贴身衣物",
+      "properties": {
+        "cnr_id": "pr-was-node-suite-comfyui-47064894",
+        "ver": "ea935d1044ae5a26efa54ebeb18fe9020af49a45",
+        "Node name for S&R": "Text Multiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.6.2"
+        }
+      },
+      "widgets_values": [
+        "【主体】20岁年轻女子，面部朝向镜头，头部轻微倾斜，视线向下，嘴唇微张，鼻梁挺直，下颌线条清晰，皮肤白皙，无明显妆容修饰痕迹，发丝自然垂落，无遮挡眼部。\n\n【摄影技术参数】景别：近景，聚焦于面部至肩部上缘；拍摄角度：俯拍，镜头位于人物正前方略偏下，视线与人物视线平行。\n\n【人物特征】身材纤细，腰臀比明显；臀部圆润饱满；胸部巨大，明显下垂感；发型：日系慵懒卷，发丝呈自然波浪状，长度及肩，无刘海遮挡；妆容：眼影为浅棕色晕染，眼线为黑色细线，睫毛自然卷翘，口红为哑光豆沙色；首饰：佩戴耳坠，为银色细链垂坠式，耳钉无装饰。\n\n【服装】大类：古风传统装；子类：长衫，衣料为素色真丝，无刺绣，无镶边，衣摆垂落至腰际，领口呈圆领，无袖设计，衣身贴合躯干曲线，衣料轻薄透光。\n\n【裸露程度】暴露部位范围：侧腰大面积裸露；服装诱导效果：裙摆卷至腰际，阴部若隐若现。\n\n【人物姿势】身体姿态：演奏乐器；局部互动：双手插兜，肩部放松，右手持乐器，左手自然垂落于身侧。\n\n【背景与环境】场景类型：城市场景，具体为夜总会内部；天气状态：阴天；情境氛围：欲望暗示；背景细节：昏暗灯光，墙面为深色皮革装饰，地面铺有反光瓷砖，背景中可见模糊吧台轮廓。\n\n【光影系统】光源类型：人工光，为夜总会顶部吊灯；光线类型：逆光，光源位于人物后上方，轮廓光清晰，发丝边缘透亮；色调风格：冷色调，整体偏蓝紫色调，环境光与人物形成对比。",
+        true
+      ],
+      "widgets_values_named": {
+        "text": "【主体】20岁年轻女子，面部朝向镜头，头部轻微倾斜，视线向下，嘴唇微张，鼻梁挺直，下颌线条清晰，皮肤白皙，无明显妆容修饰痕迹，发丝自然垂落，无遮挡眼部。\n\n【摄影技术参数】景别：近景，聚焦于面部至肩部上缘；拍摄角度：俯拍，镜头位于人物正前方略偏下，视线与人物视线平行。\n\n【人物特征】身材纤细，腰臀比明显；臀部圆润饱满；胸部巨大，明显下垂感；发型：日系慵懒卷，发丝呈自然波浪状，长度及肩，无刘海遮挡；妆容：眼影为浅棕色晕染，眼线为黑色细线，睫毛自然卷翘，口红为哑光豆沙色；首饰：佩戴耳坠，为银色细链垂坠式，耳钉无装饰。\n\n【服装】大类：古风传统装；子类：长衫，衣料为素色真丝，无刺绣，无镶边，衣摆垂落至腰际，领口呈圆领，无袖设计，衣身贴合躯干曲线，衣料轻薄透光。\n\n【裸露程度】暴露部位范围：侧腰大面积裸露；服装诱导效果：裙摆卷至腰际，阴部若隐若现。\n\n【人物姿势】身体姿态：演奏乐器；局部互动：双手插兜，肩部放松，右手持乐器，左手自然垂落于身侧。\n\n【背景与环境】场景类型：城市场景，具体为夜总会内部；天气状态：阴天；情境氛围：欲望暗示；背景细节：昏暗灯光，墙面为深色皮革装饰，地面铺有反光瓷砖，背景中可见模糊吧台轮廓。\n\n【光影系统】光源类型：人工光，为夜总会顶部吊灯；光线类型：逆光，光源位于人物后上方，轮廓光清晰，发丝边缘透亮；色调风格：冷色调，整体偏蓝紫色调，环境光与人物形成对比。",
+        "dynamic_prompts": true
+      }
+    },
+    {
+      "id": 99,
+      "type": "easy int",
+      "pos": [
+        4368.485696864884,
+        -691.0991686088257
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "value",
+          "name": "value",
+          "type": "INT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "int",
+          "name": "int",
+          "type": "INT",
+          "links": [
+            140
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "1148fbe5fe0276780c56f0adfa22b96d5200d832",
+        "Node name for S&R": "easy int",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "value": true
+          },
+          "version": "7.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        1280
+      ],
+      "widgets_values_named": {
+        "value": 1280
+      }
+    },
+    {
+      "id": 96,
+      "type": "easy int",
+      "pos": [
+        4367.364051664274,
+        -837.2539316102425
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "value",
+          "name": "value",
+          "type": "INT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "int",
+          "name": "int",
+          "type": "INT",
+          "links": [
+            141
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "1148fbe5fe0276780c56f0adfa22b96d5200d832",
+        "Node name for S&R": "easy int",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "value": true
+          },
+          "version": "7.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        960
+      ],
+      "widgets_values_named": {
+        "value": 960
+      }
+    },
+    {
+      "id": 98,
+      "type": "SetNode",
+      "pos": [
+        4646.586876109729,
+        -842.1655775063923
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "INT",
+          "name": "INT",
+          "type": "INT",
+          "link": 141
+        }
+      ],
+      "outputs": [
+        {
+          "label": "INT",
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            142
+          ]
+        }
+      ],
+      "title": "Set_width",
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "SetNode",
+        "previousName": "width",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "width"
+      ],
+      "widgets_values_named": {
+        "Constant": "width"
+      },
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 100,
+      "type": "GetNode",
+      "pos": [
+        7118.827483349791,
+        -685.8112645868248
+      ],
+      "size": [
+        210,
+        60
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            144,
+            145
+          ]
+        }
+      ],
+      "title": "Get_width",
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "width"
+      ],
+      "widgets_values_named": {
+        "Constant": "width"
+      },
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 92,
+      "type": "HybridFaceSimilarityTopK",
+      "pos": [
+        7494.089548507483,
+        -1072.7270282339587
+      ],
+      "size": [
+        312.529296875,
+        294
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 137
+        },
+        {
+          "name": "source_dir",
+          "type": "STRING",
+          "widget": {
+            "name": "source_dir"
+          },
+          "link": 138
+        }
+      ],
+      "outputs": [
+        {
+          "name": "top1_hybrid_score",
+          "shape": 6,
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "name": "top1_arc_score",
+          "shape": 6,
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "name": "top5_hybrid_avg",
+          "shape": 6,
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "name": "top5_arc_avg",
+          "shape": 6,
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "name": "global_hybrid_avg",
+          "shape": 6,
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "name": "best_match_path",
+          "shape": 6,
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "report_text",
+          "shape": 6,
+          "type": "STRING",
+          "links": [
+            135
+          ]
+        },
+        {
+          "name": "result_json",
+          "shape": 6,
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-missing-tool",
+        "ver": "1e3547ae1b6cdf788ded372bb9df28e0a1ac189e",
+        "Node name for S&R": "HybridFaceSimilarityTopK",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "F:\\AI\\kohya_train\\TongLiya\\flux2",
+        "./hybrid_face_cache",
+        5,
+        0.35,
+        0.1
+      ],
+      "widgets_values_named": {
+        "source_dir": "F:\\AI\\kohya_train\\TongLiya\\flux2",
+        "cache_dir": "./hybrid_face_cache",
+        "top_k": 5,
+        "arcface_penalty_threshold": 0.35,
+        "penalty_factor": 0.1
+      }
+    },
+    {
+      "id": 93,
+      "type": "CR Draw Text",
+      "pos": [
+        7925.440742270328,
+        -1295.6131994495545
+      ],
+      "size": [
+        308.7532252723777,
+        492
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "image_width",
+          "name": "image_width",
+          "type": "INT",
+          "widget": {
+            "name": "image_width"
+          },
+          "link": 144
+        },
+        {
+          "label": "image_height",
+          "name": "image_height",
+          "type": "INT",
+          "widget": {
+            "name": "image_height"
+          },
+          "link": null
+        },
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 135
+        },
+        {
+          "label": "font_name",
+          "name": "font_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "font_name"
+          },
+          "link": null
+        },
+        {
+          "label": "font_size",
+          "name": "font_size",
+          "type": "INT",
+          "widget": {
+            "name": "font_size"
+          },
+          "link": null
+        },
+        {
+          "label": "font_color",
+          "name": "font_color",
+          "type": "COMBO",
+          "widget": {
+            "name": "font_color"
+          },
+          "link": null
+        },
+        {
+          "label": "background_color",
+          "name": "background_color",
+          "type": "COMBO",
+          "widget": {
+            "name": "background_color"
+          },
+          "link": null
+        },
+        {
+          "label": "align",
+          "name": "align",
+          "type": "COMBO",
+          "widget": {
+            "name": "align"
+          },
+          "link": null
+        },
+        {
+          "label": "justify",
+          "name": "justify",
+          "type": "COMBO",
+          "widget": {
+            "name": "justify"
+          },
+          "link": null
+        },
+        {
+          "label": "margins",
+          "name": "margins",
+          "type": "INT",
+          "widget": {
+            "name": "margins"
+          },
+          "link": null
+        },
+        {
+          "label": "line_spacing",
+          "name": "line_spacing",
+          "type": "INT",
+          "widget": {
+            "name": "line_spacing"
+          },
+          "link": null
+        },
+        {
+          "label": "position_x",
+          "name": "position_x",
+          "type": "INT",
+          "widget": {
+            "name": "position_x"
+          },
+          "link": null
+        },
+        {
+          "label": "position_y",
+          "name": "position_y",
+          "type": "INT",
+          "widget": {
+            "name": "position_y"
+          },
+          "link": null
+        },
+        {
+          "label": "rotation_angle",
+          "name": "rotation_angle",
+          "type": "FLOAT",
+          "widget": {
+            "name": "rotation_angle"
+          },
+          "link": null
+        },
+        {
+          "label": "rotation_options",
+          "name": "rotation_options",
+          "type": "COMBO",
+          "widget": {
+            "name": "rotation_options"
+          },
+          "link": null
+        },
+        {
+          "label": "font_color_hex",
+          "name": "font_color_hex",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "font_color_hex"
+          },
+          "link": null
+        },
+        {
+          "label": "bg_color_hex",
+          "name": "bg_color_hex",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "bg_color_hex"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            136
+          ]
+        },
+        {
+          "label": "show_help",
+          "name": "show_help",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "ComfyUI_Comfyroll_CustomNodes",
+        "ver": "d78b780ae43fcf8c6b7c6505e6ffb4584281ceca",
+        "Node name for S&R": "CR Draw Text",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "image_width": true,
+            "image_height": true,
+            "text": true,
+            "font_name": true,
+            "font_size": true,
+            "font_color": true,
+            "background_color": true,
+            "align": true,
+            "justify": true,
+            "margins": true,
+            "line_spacing": true,
+            "position_x": true,
+            "position_y": true,
+            "rotation_angle": true,
+            "rotation_options": true,
+            "font_color_hex": true,
+            "bg_color_hex": true
+          },
+          "version": "7.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        535,
+        280,
+        "text",
+        "comic.ttf",
+        50,
+        "blue",
+        "white",
+        "top",
+        "left",
+        0,
+        0,
+        0,
+        0,
+        0,
+        "text center",
+        "#00FF00",
+        "#ffffff"
+      ],
+      "widgets_values_named": {
+        "image_width": 535,
+        "image_height": 280,
+        "text": "text",
+        "font_name": "comic.ttf",
+        "font_size": 50,
+        "font_color": "blue",
+        "background_color": "white",
+        "align": "top",
+        "justify": "left",
+        "margins": 0,
+        "line_spacing": 0,
+        "position_x": 0,
+        "position_y": 0,
+        "rotation_angle": 0,
+        "rotation_options": "text center",
+        "font_color_hex": "#00FF00",
+        "bg_color_hex": "#ffffff"
+      }
+    },
+    {
+      "id": 94,
+      "type": "ImageConcatMulti",
+      "pos": [
+        8360.853385977653,
+        -908.4631073096186
+      ],
+      "size": [
+        270,
+        170
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image_1",
+          "type": "IMAGE,MASK",
+          "link": 136
+        },
+        {
+          "name": "image_2",
+          "shape": 7,
+          "type": "IMAGE,MASK",
+          "link": 147
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "IMAGE",
+          "links": [
+            146
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "ver": "a34c5884853b4003ea571995c27bd969e0d4ca13",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        2,
+        "down",
+        false,
+        null
+      ],
+      "widgets_values_named": {
+        "inputcount": 2,
+        "direction": "down",
+        "match_image_size": false,
+        "Update inputs": null
+      }
+    },
+    {
+      "id": 32,
+      "type": "CR Draw Text",
+      "pos": [
+        7930.235568622229,
+        -703.3135652626383
+      ],
+      "size": [
+        308.7532252723777,
+        492
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "image_width",
+          "name": "image_width",
+          "type": "INT",
+          "widget": {
+            "name": "image_width"
+          },
+          "link": 145
+        },
+        {
+          "label": "image_height",
+          "name": "image_height",
+          "type": "INT",
+          "widget": {
+            "name": "image_height"
+          },
+          "link": null
+        },
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 513
+        },
+        {
+          "label": "font_name",
+          "name": "font_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "font_name"
+          },
+          "link": null
+        },
+        {
+          "label": "font_size",
+          "name": "font_size",
+          "type": "INT",
+          "widget": {
+            "name": "font_size"
+          },
+          "link": null
+        },
+        {
+          "label": "font_color",
+          "name": "font_color",
+          "type": "COMBO",
+          "widget": {
+            "name": "font_color"
+          },
+          "link": null
+        },
+        {
+          "label": "background_color",
+          "name": "background_color",
+          "type": "COMBO",
+          "widget": {
+            "name": "background_color"
+          },
+          "link": null
+        },
+        {
+          "label": "align",
+          "name": "align",
+          "type": "COMBO",
+          "widget": {
+            "name": "align"
+          },
+          "link": null
+        },
+        {
+          "label": "justify",
+          "name": "justify",
+          "type": "COMBO",
+          "widget": {
+            "name": "justify"
+          },
+          "link": null
+        },
+        {
+          "label": "margins",
+          "name": "margins",
+          "type": "INT",
+          "widget": {
+            "name": "margins"
+          },
+          "link": null
+        },
+        {
+          "label": "line_spacing",
+          "name": "line_spacing",
+          "type": "INT",
+          "widget": {
+            "name": "line_spacing"
+          },
+          "link": null
+        },
+        {
+          "label": "position_x",
+          "name": "position_x",
+          "type": "INT",
+          "widget": {
+            "name": "position_x"
+          },
+          "link": null
+        },
+        {
+          "label": "position_y",
+          "name": "position_y",
+          "type": "INT",
+          "widget": {
+            "name": "position_y"
+          },
+          "link": null
+        },
+        {
+          "label": "rotation_angle",
+          "name": "rotation_angle",
+          "type": "FLOAT",
+          "widget": {
+            "name": "rotation_angle"
+          },
+          "link": null
+        },
+        {
+          "label": "rotation_options",
+          "name": "rotation_options",
+          "type": "COMBO",
+          "widget": {
+            "name": "rotation_options"
+          },
+          "link": null
+        },
+        {
+          "label": "font_color_hex",
+          "name": "font_color_hex",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "font_color_hex"
+          },
+          "link": null
+        },
+        {
+          "label": "bg_color_hex",
+          "name": "bg_color_hex",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "bg_color_hex"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            147
+          ]
+        },
+        {
+          "label": "show_help",
+          "name": "show_help",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "ComfyUI_Comfyroll_CustomNodes",
+        "ver": "d78b780ae43fcf8c6b7c6505e6ffb4584281ceca",
+        "Node name for S&R": "CR Draw Text",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "image_width": true,
+            "image_height": true,
+            "text": true,
+            "font_name": true,
+            "font_size": true,
+            "font_color": true,
+            "background_color": true,
+            "align": true,
+            "justify": true,
+            "margins": true,
+            "line_spacing": true,
+            "position_x": true,
+            "position_y": true,
+            "rotation_angle": true,
+            "rotation_options": true,
+            "font_color_hex": true,
+            "bg_color_hex": true
+          },
+          "version": "7.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        1080,
+        380,
+        "text",
+        "comic.ttf",
+        50,
+        "blue",
+        "white",
+        "top",
+        "left",
+        0,
+        0,
+        0,
+        0,
+        0,
+        "text center",
+        "#00FF00",
+        "#ffffff"
+      ],
+      "widgets_values_named": {
+        "image_width": 1080,
+        "image_height": 380,
+        "text": "text",
+        "font_name": "comic.ttf",
+        "font_size": 50,
+        "font_color": "blue",
+        "background_color": "white",
+        "align": "top",
+        "justify": "left",
+        "margins": 0,
+        "line_spacing": 0,
+        "position_x": 0,
+        "position_y": 0,
+        "rotation_angle": 0,
+        "rotation_options": "text center",
+        "font_color_hex": "#00FF00",
+        "bg_color_hex": "#ffffff"
+      }
+    },
+    {
+      "id": 79,
+      "type": "CR Text Concatenate",
+      "pos": [
+        4623.497574917806,
+        -213.84722979053583
+      ],
+      "size": [
+        270,
+        78
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "text1",
+          "name": "text1",
+          "shape": 7,
+          "type": "STRING",
+          "link": 127
+        },
+        {
+          "label": "text2",
+          "name": "text2",
+          "shape": 7,
+          "type": "STRING",
+          "link": 128
+        },
+        {
+          "label": "separator",
+          "name": "separator",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "separator"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "STRING",
+          "name": "STRING",
+          "type": "*",
+          "links": [
+            130
+          ]
+        },
+        {
+          "label": "show_help",
+          "name": "show_help",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "ComfyUI_Comfyroll_CustomNodes",
+        "ver": "d78b780ae43fcf8c6b7c6505e6ffb4584281ceca",
+        "Node name for S&R": "CR Text Concatenate",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "，"
+      ],
+      "widgets_values_named": {
+        "separator": "，"
+      }
+    },
+    {
+      "id": 70,
+      "type": "Text Multiline",
+      "pos": [
+        4649.698478756812,
+        305.89318970473937
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            122
+          ]
+        }
+      ],
+      "title": "远景",
+      "properties": {
+        "cnr_id": "pr-was-node-suite-comfyui-47064894",
+        "ver": "ea935d1044ae5a26efa54ebeb18fe9020af49a45",
+        "Node name for S&R": "Text Multiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        "一位年轻女性坐在复古风格的室内环境中，她身着浅绿色格纹吊带连衣裙，外搭一件米白色宽松针织开衫，整体造型优雅而富有层次感，她的深棕色卷发自然垂落，发间佩戴着一条简约的黑色发带，增添了几分俏皮与精致，她化着精致的妆容，红唇鲜艳夺目，眼神温柔地望向镜头，嘴角微扬，流露出一种宁静而自信的气质，她佩戴着珍珠项链和白色耳环，细节处尽显品味，右手轻搭在身旁的棕色编织手提包上，左手自然垂放，姿态放松而从容，身体微微后仰靠在墙边，双腿自然伸展，穿着亮黄色凉鞋，脚踝线条优美，画面主体聚焦于这位女性，她的轮廓清晰，皮肤白皙细腻，光影柔和地勾勒出面部与身体的曲线，前景是铺有几何图案地毯的地面，地毯以蓝灰色、米色和橙褐色为主色调，呈现出复古的拼花设计，质感细腻，编织手提包位于画面左下角，其藤编纹理清晰可见，呈现出自然的棕色调，中景是女性所坐的位置，背景为浅米色的木质护墙板，垂直的线条增加了空间的纵深感，上方墙面贴有带有鸟类与花卉图案的复古壁纸，图案为灰黑色线条勾勒，风格典雅，画面上方悬挂着一幅装裱精美的油画，画框为金色雕花木框，画作内容为静物花卉，色彩丰富但略显模糊，营造出一种艺术气息浓厚的氛围，构图采用中心对称式布局，人物居中，形成视觉焦点，画面左右平衡，前景的地毯与手提包、中景的人物与护墙板、背景的壁纸与油画层层递进，增强了空间的立体感与深度，视觉引导由前景的编织包引向人物，再延伸至背景的装饰画，形成一条自然的视线流动路径，光线从画面左侧斜射进来，模拟自然光效果，形成柔和的明暗过渡，人物面部与身体受光均匀，突出立体感，地毯与地板上的光影变化细腻，增强了真实感，整体光影氛围温暖而柔和，色调以暖黄、米白、浅绿为主，营造出一种怀旧、温馨且略带文艺气息的室内场景，画面质感接近于日常业余相机拍摄，带有轻微的胶片颗粒感和色彩饱和度偏暖的倾向，仿佛捕捉了一个午后阳光洒入房间的静谧时刻，整体图像呈现出一种生活化、艺术感与时尚感并存的独特美学，充满故事性与情感温度。",
+        true
+      ],
+      "widgets_values_named": {
+        "text": "一位年轻女性坐在复古风格的室内环境中，她身着浅绿色格纹吊带连衣裙，外搭一件米白色宽松针织开衫，整体造型优雅而富有层次感，她的深棕色卷发自然垂落，发间佩戴着一条简约的黑色发带，增添了几分俏皮与精致，她化着精致的妆容，红唇鲜艳夺目，眼神温柔地望向镜头，嘴角微扬，流露出一种宁静而自信的气质，她佩戴着珍珠项链和白色耳环，细节处尽显品味，右手轻搭在身旁的棕色编织手提包上，左手自然垂放，姿态放松而从容，身体微微后仰靠在墙边，双腿自然伸展，穿着亮黄色凉鞋，脚踝线条优美，画面主体聚焦于这位女性，她的轮廓清晰，皮肤白皙细腻，光影柔和地勾勒出面部与身体的曲线，前景是铺有几何图案地毯的地面，地毯以蓝灰色、米色和橙褐色为主色调，呈现出复古的拼花设计，质感细腻，编织手提包位于画面左下角，其藤编纹理清晰可见，呈现出自然的棕色调，中景是女性所坐的位置，背景为浅米色的木质护墙板，垂直的线条增加了空间的纵深感，上方墙面贴有带有鸟类与花卉图案的复古壁纸，图案为灰黑色线条勾勒，风格典雅，画面上方悬挂着一幅装裱精美的油画，画框为金色雕花木框，画作内容为静物花卉，色彩丰富但略显模糊，营造出一种艺术气息浓厚的氛围，构图采用中心对称式布局，人物居中，形成视觉焦点，画面左右平衡，前景的地毯与手提包、中景的人物与护墙板、背景的壁纸与油画层层递进，增强了空间的立体感与深度，视觉引导由前景的编织包引向人物，再延伸至背景的装饰画，形成一条自然的视线流动路径，光线从画面左侧斜射进来，模拟自然光效果，形成柔和的明暗过渡，人物面部与身体受光均匀，突出立体感，地毯与地板上的光影变化细腻，增强了真实感，整体光影氛围温暖而柔和，色调以暖黄、米白、浅绿为主，营造出一种怀旧、温馨且略带文艺气息的室内场景，画面质感接近于日常业余相机拍摄，带有轻微的胶片颗粒感和色彩饱和度偏暖的倾向，仿佛捕捉了一个午后阳光洒入房间的静谧时刻，整体图像呈现出一种生活化、艺术感与时尚感并存的独特美学，充满故事性与情感温度。",
+        "dynamic_prompts": true
+      }
+    },
+    {
+      "id": 69,
+      "type": "Text Multiline",
+      "pos": [
+        4149.830166189091,
+        936.0458738523199
+      ],
+      "size": [
+        542.843136761574,
+        282.21185803865023
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            126
+          ]
+        }
+      ],
+      "title": "红衣女侠",
+      "properties": {
+        "cnr_id": "pr-was-node-suite-comfyui-47064894",
+        "ver": "ea935d1044ae5a26efa54ebeb18fe9020af49a45",
+        "Node name for S&R": "Text Multiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        "一位年轻女子身着精致的红色传统汉服，立于山间或庭院之中，她乌黑的长发梳成双髻，几缕碎发自然垂落额前，发间点缀着红色丝带与银色发饰，耳畔悬挂着精巧的银质流苏耳环，耳环造型如古风铃铛，细节繁复，随着微风轻摆，她手持一把剑柄缠绕着棕色编织绳的长剑，剑鞘部分隐约可见，剑柄被她稳稳握住，姿态从容而坚定，她的面容清秀，皮肤白皙细腻，眉形细长而清晰，眼眸深邃明亮，瞳孔呈深褐色，眼神中透出一丝沉静与坚毅，嘴唇微启，唇色红润自然，仿佛正欲言又止，整体妆容淡雅，突出五官轮廓，她身上的红色汉服以丝绸为材质，质感光滑，衣襟处绣有金色与白色相间的几何纹样和花卉图案，领口与袖口边缘装饰着复杂的刺绣花边，针脚细密，色彩层次丰富，服饰设计融合了古典美学与现代审美，背景虚化处理，呈现出柔和的灰绿色调，似是山林或古建筑的模糊轮廓，远处景物朦胧，形成浅景深效果，突显主体人物，光线来自左前方，模拟自然日光，柔和地洒在她的脸庞、手部与衣物上，形成明暗对比，高光区域集中在额头、鼻梁、脸颊与手背，阴影则落在颈部与肩侧，营造立体感，画面构图采用近景特写，人物占据画面大部分空间，头部略微倾斜，视线直视镜头，形成强烈的视觉引导，观众目光迅速聚焦于她的面部表情与眼神，构图中心偏右，留白部分用于增强画面呼吸感，色彩以暖色调为主，红色服饰鲜艳夺目，与冷调背景形成鲜明对比，同时辅以金属银色饰品与棕色剑柄的点缀，增加画面层次，光影过渡自然，整体氛围宁静而富有故事感，既带有东方古典韵味，又兼具现代摄影的细腻质感，仿佛是一幅用专业相机拍摄的高质量人像作品，但又保留了日常生活中不经意捕捉的真实瞬间，图像呈现出一种介于艺术创作与生活记录之间的微妙平衡，既有精心布置的美感，又有真实可触的温度，细节丰富，纹理清晰，从发丝的光泽到布料的褶皱，从耳环的雕刻到手指的细微动作，每一处都经得起推敲，整个画面充满诗意与张力，让人不禁想象她背后的故事，是江湖侠女，还是古装剧中的角色，抑或是某个寻常午后突然闯入镜头的少女，画面语言含蓄而深刻，引人遐想。",
+        true
+      ],
+      "widgets_values_named": {
+        "text": "一位年轻女子身着精致的红色传统汉服，立于山间或庭院之中，她乌黑的长发梳成双髻，几缕碎发自然垂落额前，发间点缀着红色丝带与银色发饰，耳畔悬挂着精巧的银质流苏耳环，耳环造型如古风铃铛，细节繁复，随着微风轻摆，她手持一把剑柄缠绕着棕色编织绳的长剑，剑鞘部分隐约可见，剑柄被她稳稳握住，姿态从容而坚定，她的面容清秀，皮肤白皙细腻，眉形细长而清晰，眼眸深邃明亮，瞳孔呈深褐色，眼神中透出一丝沉静与坚毅，嘴唇微启，唇色红润自然，仿佛正欲言又止，整体妆容淡雅，突出五官轮廓，她身上的红色汉服以丝绸为材质，质感光滑，衣襟处绣有金色与白色相间的几何纹样和花卉图案，领口与袖口边缘装饰着复杂的刺绣花边，针脚细密，色彩层次丰富，服饰设计融合了古典美学与现代审美，背景虚化处理，呈现出柔和的灰绿色调，似是山林或古建筑的模糊轮廓，远处景物朦胧，形成浅景深效果，突显主体人物，光线来自左前方，模拟自然日光，柔和地洒在她的脸庞、手部与衣物上，形成明暗对比，高光区域集中在额头、鼻梁、脸颊与手背，阴影则落在颈部与肩侧，营造立体感，画面构图采用近景特写，人物占据画面大部分空间，头部略微倾斜，视线直视镜头，形成强烈的视觉引导，观众目光迅速聚焦于她的面部表情与眼神，构图中心偏右，留白部分用于增强画面呼吸感，色彩以暖色调为主，红色服饰鲜艳夺目，与冷调背景形成鲜明对比，同时辅以金属银色饰品与棕色剑柄的点缀，增加画面层次，光影过渡自然，整体氛围宁静而富有故事感，既带有东方古典韵味，又兼具现代摄影的细腻质感，仿佛是一幅用专业相机拍摄的高质量人像作品，但又保留了日常生活中不经意捕捉的真实瞬间，图像呈现出一种介于艺术创作与生活记录之间的微妙平衡，既有精心布置的美感，又有真实可触的温度，细节丰富，纹理清晰，从发丝的光泽到布料的褶皱，从耳环的雕刻到手指的细微动作，每一处都经得起推敲，整个画面充满诗意与张力，让人不禁想象她背后的故事，是江湖侠女，还是古装剧中的角色，抑或是某个寻常午后突然闯入镜头的少女，画面语言含蓄而深刻，引人遐想。",
+        "dynamic_prompts": true
+      }
+    },
+    {
+      "id": 11,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        5816.284816500501,
+        -1017.7895498193457
+      ],
+      "size": [
+        204.134765625,
+        26
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            62
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.35.0",
+        "Node name for S&R": "ConditioningZeroOut",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "type": "CLIPTextEncode",
+      "pos": [
+        5292.418577706424,
+        -1147.866467083562
+      ],
+      "size": [
+        391.35324655487784,
+        146.50808086045197
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 511
+        },
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 130
+        }
+      ],
+      "outputs": [
+        {
+          "label": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            6,
+            63
+          ]
+        }
+      ],
+      "title": "CLIP Text Encode (Positive Prompt)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.48",
+        "Node name for S&R": "CLIPTextEncode",
+        "ue_properties": {
+          "version": "7.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "enableTabs": false,
+        "tabWidth": 65,
+        "tabXOffset": 10,
+        "hasSecondTab": false,
+        "secondTabText": "Send Back",
+        "secondTabOffset": 80,
+        "secondTabWidth": 65
+      },
+      "widgets_values": [
+        "A young woman stands in a natural outdoor setting, her long black hair gently swaying in the breeze, soft strands brushing her cheeks and shoulders. Some strands are lifted by the wind, creating graceful, flowing arcs that convey a sense of dynamic beauty. The hair details are clear, with a subtle sheen, and light filters softly through the strands, creating a sense of movement. Her facial features are soft and delicate, with deep, slightly distant eyes gazing directly at the camera. Her lips are slightly parted, adorned with a subtle pink lipstick, adding a touch of sensuality and mystery. She wears a black, semi-transparent top with loose sleeves, the lightweight fabric with gentle folds hinting at the shape of an undergarment beneath. A small patch of skin is visible at her shoulder, creating a simple yet layered look. Her body is slightly turned to the right, her head gently angled toward the camera, a natural and relaxed pose as if capturing an unguarded moment. The subject is the main focus in the foreground. The background is a softly blurred expanse of green foliage, creating a gentle bokeh effect with varying shades of green, interspersed with subtle shadows and light spots for a richly layered backdrop. The mid-ground, the transition between the subject and the background, creates a subtle depth of field contrast between the edges of her hair and clothing and the blurred greenery, enhancing the sense of space. The composition uses a center-right rule of thirds, placing the subject on the right side of the frame to balance the visual weight and emphasize her presence. The overall frame is vertical, emphasizing her slender figure and dynamic beauty. The visual path guides the eye from her face, following the flow of her hair to the blurred green background, and then back to her body's silhouette, creating a cyclical visual journey. The lighting comes from the upper left, soft and directional, creating natural highlights and shadows on her face, neck, and shoulders. The highlights are concentrated on her forehead, nose bridge, and lips, while shadows fall on the sides of her cheeks and neck, sculpting her features. Light filtering through the leaves creates dappled spots, enhancing the realism and atmosphere. The overall mood is quiet and poetic, with a hint of melancholy and romance. The color palette is cool, dominated by black, green, and gray, with the warm tones of her skin and lipstick providing a contrast. The image has a film photography quality, with a slight grain and color shift, simulating the effect of an old camera to enhance the retro feel. The overall style is both realistic and artistic, like a candid snapshot of youth, capturing the emotional moment of a quiet afternoon."
+      ],
+      "widgets_values_named": {
+        "text": "A young woman stands in a natural outdoor setting, her long black hair gently swaying in the breeze, soft strands brushing her cheeks and shoulders. Some strands are lifted by the wind, creating graceful, flowing arcs that convey a sense of dynamic beauty. The hair details are clear, with a subtle sheen, and light filters softly through the strands, creating a sense of movement. Her facial features are soft and delicate, with deep, slightly distant eyes gazing directly at the camera. Her lips are slightly parted, adorned with a subtle pink lipstick, adding a touch of sensuality and mystery. She wears a black, semi-transparent top with loose sleeves, the lightweight fabric with gentle folds hinting at the shape of an undergarment beneath. A small patch of skin is visible at her shoulder, creating a simple yet layered look. Her body is slightly turned to the right, her head gently angled toward the camera, a natural and relaxed pose as if capturing an unguarded moment. The subject is the main focus in the foreground. The background is a softly blurred expanse of green foliage, creating a gentle bokeh effect with varying shades of green, interspersed with subtle shadows and light spots for a richly layered backdrop. The mid-ground, the transition between the subject and the background, creates a subtle depth of field contrast between the edges of her hair and clothing and the blurred greenery, enhancing the sense of space. The composition uses a center-right rule of thirds, placing the subject on the right side of the frame to balance the visual weight and emphasize her presence. The overall frame is vertical, emphasizing her slender figure and dynamic beauty. The visual path guides the eye from her face, following the flow of her hair to the blurred green background, and then back to her body's silhouette, creating a cyclical visual journey. The lighting comes from the upper left, soft and directional, creating natural highlights and shadows on her face, neck, and shoulders. The highlights are concentrated on her forehead, nose bridge, and lips, while shadows fall on the sides of her cheeks and neck, sculpting her features. Light filtering through the leaves creates dappled spots, enhancing the realism and atmosphere. The overall mood is quiet and poetic, with a hint of melancholy and romance. The color palette is cool, dominated by black, green, and gray, with the warm tones of her skin and lipstick providing a contrast. The image has a film photography quality, with a slight grain and color shift, simulating the effect of an old camera to enhance the retro feel. The overall style is both realistic and artistic, like a candid snapshot of youth, capturing the emotional moment of a quiet afternoon."
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 75,
+      "type": "Text Multiline",
+      "pos": [
+        3688.387056593043,
+        110.08074486188872
+      ],
+      "size": [
+        417.61676025390625,
+        180.4258270263672
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            116
+          ]
+        }
+      ],
+      "title": "中景侧身",
+      "properties": {
+        "cnr_id": "pr-was-node-suite-comfyui-47064894",
+        "ver": "ea935d1044ae5a26efa54ebeb18fe9020af49a45",
+        "Node name for S&R": "Text Multiline",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "text": true
+          },
+          "version": "7.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "一位东亚年轻女性侧身回眸，肤色白皙，深棕色眼眸直视镜头，嘴角微扬呈现温和表情。她留着深色长卷发，一侧头发编成细辫盘绕于耳后，妆容自然，佩戴着带有绿色宝石的银色花朵耳环。身穿一件裸色抹胸礼服，裙身布满绿色藤蔓与白色花卉刺绣，搭配一只墨绿色丝绒长手套覆盖左臂。人物呈四分之三侧面站立姿态，头部向左后方扭转，视线投向观者。背景为纯深绿色，无其他物体接触。画面采用大腿以上中景构图，光线从右前方柔和照射，突出面部轮廓与礼服质感，整体色调以绿色系为主导，暖色肤色与冷色背景形成鲜明对比，低饱和度营造出静谧优雅的氛围。",
+        false
+      ],
+      "widgets_values_named": {
+        "text": "一位东亚年轻女性侧身回眸，肤色白皙，深棕色眼眸直视镜头，嘴角微扬呈现温和表情。她留着深色长卷发，一侧头发编成细辫盘绕于耳后，妆容自然，佩戴着带有绿色宝石的银色花朵耳环。身穿一件裸色抹胸礼服，裙身布满绿色藤蔓与白色花卉刺绣，搭配一只墨绿色丝绒长手套覆盖左臂。人物呈四分之三侧面站立姿态，头部向左后方扭转，视线投向观者。背景为纯深绿色，无其他物体接触。画面采用大腿以上中景构图，光线从右前方柔和照射，突出面部轮廓与礼服质感，整体色调以绿色系为主导，暖色肤色与冷色背景形成鲜明对比，低饱和度营造出静谧优雅的氛围。",
+        "dynamic_prompts": false
+      }
+    },
+    {
+      "id": 73,
+      "type": "ImpactSwitch",
+      "pos": [
+        4284.864058323664,
+        -152.38710137178504
+      ],
+      "size": [
+        270,
+        442
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "input1",
+          "name": "input1",
+          "shape": 7,
+          "type": "*",
+          "link": 112
+        },
+        {
+          "label": "select",
+          "name": "select",
+          "type": "INT",
+          "widget": {
+            "name": "select"
+          },
+          "link": null
+        },
+        {
+          "label": "sel_mode",
+          "name": "sel_mode",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "sel_mode"
+          },
+          "link": null
+        },
+        {
+          "label": "input2",
+          "name": "input2",
+          "type": "STRING",
+          "link": 113
+        },
+        {
+          "label": "input3",
+          "name": "input3",
+          "type": "STRING",
+          "link": 114
+        },
+        {
+          "label": "input4",
+          "name": "input4",
+          "type": "STRING",
+          "link": 115
+        },
+        {
+          "label": "input5",
+          "name": "input5",
+          "type": "STRING",
+          "link": 116
+        },
+        {
+          "label": "input6",
+          "name": "input6",
+          "type": "STRING",
+          "link": 117
+        },
+        {
+          "label": "input7",
+          "name": "input7",
+          "type": "STRING",
+          "link": 118
+        },
+        {
+          "label": "input8",
+          "name": "input8",
+          "type": "STRING",
+          "link": 119
+        },
+        {
+          "label": "input9",
+          "name": "input9",
+          "type": "STRING",
+          "link": 120
+        },
+        {
+          "label": "input10",
+          "name": "input10",
+          "type": "STRING",
+          "link": 121
+        },
+        {
+          "label": "input11",
+          "name": "input11",
+          "type": "STRING",
+          "link": 122
+        },
+        {
+          "label": "input12",
+          "name": "input12",
+          "type": "STRING",
+          "link": 123
+        },
+        {
+          "label": "input13",
+          "name": "input13",
+          "type": "STRING",
+          "link": 124
+        },
+        {
+          "label": "input14",
+          "name": "input14",
+          "type": "STRING",
+          "link": 125
+        },
+        {
+          "label": "input15",
+          "name": "input15",
+          "type": "STRING",
+          "link": 126
+        },
+        {
+          "name": "input16",
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "STRING",
+          "name": "selected_value",
+          "type": "*",
+          "links": [
+            128
+          ]
+        },
+        {
+          "label": "selected_label",
+          "name": "selected_label",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "label": "selected_index",
+          "name": "selected_index",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-impact-pack",
+        "ver": "f86c5afc68958afb89bf66898d6b5038ce98a096",
+        "Node name for S&R": "ImpactSwitch",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        15,
+        false
+      ],
+      "widgets_values_named": {
+        "select": 15,
+        "sel_mode": false
+      }
+    },
+    {
+      "id": 51,
+      "type": "MissedXYPlotGrid",
+      "pos": [
+        8757.04706602366,
+        -1000.430413591139
+      ],
+      "size": [
+        280.01953125,
+        258
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 99
+        },
+        {
+          "name": "x_axis",
+          "shape": 7,
+          "type": "MISSED_XY_AXIS",
+          "link": 107
+        },
+        {
+          "name": "y_axis",
+          "shape": 7,
+          "type": "MISSED_XY_AXIS",
+          "link": 106
+        },
+        {
+          "name": "footer_images",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 146
+        },
+        {
+          "name": "common_info",
+          "shape": 7,
+          "type": "STRING",
+          "link": 499
+        }
+      ],
+      "outputs": [
+        {
+          "name": "grid",
+          "type": "IMAGE",
+          "links": [
+            129
+          ]
+        },
+        {
+          "name": "cells_with_footer",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-missing-tool",
+        "ver": "5a9a67ce04306cc5d59a2384dcc0500f9276388c",
+        "Node name for S&R": "MissedXYPlotGrid",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        8,
+        0,
+        56,
+        true,
+        240,
+        120
+      ],
+      "widgets_values_named": {
+        "grid_spacing": 8,
+        "footer_spacing": 0,
+        "label_font_size": 56,
+        "show_axis_labels": true,
+        "left_label_width": 240,
+        "top_label_height": 120
+      }
+    },
+    {
+      "id": 50,
+      "type": "MissedXYPlot",
+      "pos": [
+        6598.709635205854,
+        -1082.7777094168791
+      ],
+      "size": [
+        358.8940749008425,
+        788
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 508
+        },
+        {
+          "label": "clip (optional)",
+          "name": "clip",
+          "shape": 7,
+          "type": "CLIP",
+          "link": 509
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 63
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 62
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 473
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 510
+        },
+        {
+          "label": "x_axis (optional)",
+          "name": "x_axis",
+          "shape": 7,
+          "type": "MISSED_XY_AXIS",
+          "link": 93
+        },
+        {
+          "label": "y_axis (optional)",
+          "name": "y_axis",
+          "shape": 7,
+          "type": "MISSED_XY_AXIS",
+          "link": 94
+        },
+        {
+          "label": "custom_sampler (optional)",
+          "name": "custom_sampler",
+          "shape": 7,
+          "type": "SAMPLER",
+          "link": null
+        },
+        {
+          "label": "custom_sigmas (optional)",
+          "name": "custom_sigmas",
+          "shape": 7,
+          "type": "SIGMAS",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "grid",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "individual_images",
+          "type": "IMAGE",
+          "links": [
+            99,
+            137,
+            514
+          ]
+        },
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "links": null
+        },
+        {
+          "name": "plot_info",
+          "type": "STRING",
+          "links": [
+            499
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-missing-tool",
+        "ver": "5a9a67ce04306cc5d59a2384dcc0500f9276388c",
+        "Node name for S&R": "MissedXYPlot",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        86306435661310,
+        "fixed",
+        8,
+        1,
+        "euler",
+        "beta57",
+        1,
+        8,
+        56,
+        true,
+        240,
+        120,
+        true,
+        "Model:krea2_turbo_fp8"
+      ],
+      "widgets_values_named": {
+        "seed": 86306435661310,
+        "control_after_generate": "fixed",
+        "steps": 8,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "beta57",
+        "denoise": 1,
+        "grid_spacing": 8,
+        "label_font_size": 56,
+        "show_axis_labels": true,
+        "left_label_width": 240,
+        "top_label_height": 120,
+        "show_fixed_parameters": true,
+        "extra_info": "Model:krea2_turbo_fp8"
+      }
+    },
+    {
+      "id": 85,
+      "type": "PrimitiveString",
+      "pos": [
+        4277.594374890246,
+        -325.1961289100551
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "value",
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            127
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.4.0",
+        "Node name for S&R": "PrimitiveString",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "刘亦菲"
+      ],
+      "widgets_values_named": {
+        "value": "刘亦菲"
+      }
+    },
+    {
+      "id": 46,
+      "type": "MissedXYAxis",
+      "pos": [
+        5881.96514416391,
+        -409.4739294070633
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "values_list",
+          "shape": 7,
+          "type": "*",
+          "link": 103
+        }
+      ],
+      "outputs": [
+        {
+          "name": "axis",
+          "type": "MISSED_XY_AXIS",
+          "links": [
+            94,
+            106
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-missing-tool",
+        "ver": "5a9a67ce04306cc5d59a2384dcc0500f9276388c",
+        "Node name for S&R": "MissedXYAxis",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "seed",
+        ""
+      ],
+      "widgets_values_named": {
+        "parameter": "seed",
+        "values": ""
+      }
+    },
+    {
+      "id": 62,
+      "type": "easy seedList",
+      "pos": [
+        5448.143442341658,
+        -428.0978505292084
+      ],
+      "size": [
+        270,
+        198
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "seed",
+          "type": "INT",
+          "links": [
+            103
+          ]
+        },
+        {
+          "name": "total",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "271685698b0935c5b0ecca86a58c3817931cd205",
+        "Node name for S&R": "easy seedList",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        0,
+        1125899906842624,
+        "random",
+        2,
+        736492389182618,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "min_num": 0,
+        "max_num": 1125899906842624,
+        "method": "random",
+        "total": 2,
+        "seed": 736492389182618,
+        "control_after_generate": "fixed"
+      }
+    },
+    {
+      "id": 59,
+      "type": "MissedXYLoraAxis",
+      "pos": [
+        5731.381520464687,
+        -916.8584126656671
+      ],
+      "size": [
+        748.0923527474697,
+        208
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "axis",
+          "type": "MISSED_XY_AXIS",
+          "links": [
+            93,
+            107
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-missing-tool",
+        "ver": "5a9a67ce04306cc5d59a2384dcc0500f9276388c",
+        "Node name for S&R": "MissedXYLoraAxis",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        },
+        "missed_xy_lora_dynamic_version": 1,
+        "missed_xy_lora_picker_values": {
+          "lora_1": "xter\\girlslike_krea2_lyf.safetensors",
+          "lora_2": "xter\\girlslike_krea2_lyf_am_3e-4_lokrfull_f24_2026-09-15_20-22-29-save-640-16-0.safetensors",
+          "lora_3": "xter\\girlslike_krea2_lyf_am_3e-4_lokrfull_f24_2026-09-15_20-28-30-save-720-18-0.safetensors",
+          "lora_4": "xter\\girlslike_krea2_lyf_am_3e-4_lokrfull_f24_2026-09-15_20-34-42-save-800-20-0.safetensors",
+          "lora_5": "xter\\girlslike_krea2_lyf_am_3e-4_lokrfull_f24_2026-09-15_20-37-30-save-840-21-0.safetensors",
+          "lora_6": "xter\\girlslike_krea2_lyf_am_3e-4_lokrfull_f24_2026-09-15_20-43-30-save-920-23-0.safetensors",
+          "lora_7": "xter\\girlslike_krea2_lyf_am_3e-4_lokrfull_f24_2026-09-15_20-46-45-save-960-24-0.safetensors",
+          "lora_8": "xter\\girlslike_krea2_lyf_am_3e-4_lokrfull_f24_2026-09-15_20-58-30-save-1120-28-0.safetensors",
+          "lora_9": "None"
+        }
+      },
+      "widgets_values": [
+        true,
+        1,
+        "",
+        1,
+        "xter\\girlslike_krea2_lyf.safetensors",
+        "xter\\girlslike_krea2_lyf_am_3e-4_lokrfull_f24_2026-09-15_20-22-29-save-640-16-0.safetensors",
+        "xter\\girlslike_krea2_lyf_am_3e-4_lokrfull_f24_2026-09-15_20-28-30-save-720-18-0.safetensors",
+        "xter\\girlslike_krea2_lyf_am_3e-4_lokrfull_f24_2026-09-15_20-34-42-save-800-20-0.safetensors",
+        "xter\\girlslike_krea2_lyf_am_3e-4_lokrfull_f24_2026-09-15_20-37-30-save-840-21-0.safetensors",
+        "xter\\girlslike_krea2_lyf_am_3e-4_lokrfull_f24_2026-09-15_20-43-30-save-920-23-0.safetensors",
+        "xter\\girlslike_krea2_lyf_am_3e-4_lokrfull_f24_2026-09-15_20-46-45-save-960-24-0.safetensors",
+        "xter\\girlslike_krea2_lyf_am_3e-4_lokrfull_f24_2026-09-15_20-58-30-save-1120-28-0.safetensors",
+        "None"
+      ],
+      "widgets_values_named": {
+        "compare_with_no_lora": true,
+        "strength_model": 1,
+        "additional_loras": "",
+        "lora_count": 1,
+        "lora_1": "xter\\girlslike_krea2_lyf.safetensors",
+        "lora_2": "xter\\girlslike_krea2_lyf_am_3e-4_lokrfull_f24_2026-09-15_20-22-29-save-640-16-0.safetensors",
+        "lora_3": "xter\\girlslike_krea2_lyf_am_3e-4_lokrfull_f24_2026-09-15_20-28-30-save-720-18-0.safetensors",
+        "lora_4": "xter\\girlslike_krea2_lyf_am_3e-4_lokrfull_f24_2026-09-15_20-34-42-save-800-20-0.safetensors",
+        "lora_5": "xter\\girlslike_krea2_lyf_am_3e-4_lokrfull_f24_2026-09-15_20-37-30-save-840-21-0.safetensors",
+        "lora_6": "xter\\girlslike_krea2_lyf_am_3e-4_lokrfull_f24_2026-09-15_20-43-30-save-920-23-0.safetensors",
+        "lora_7": "xter\\girlslike_krea2_lyf_am_3e-4_lokrfull_f24_2026-09-15_20-46-45-save-960-24-0.safetensors",
+        "lora_8": "xter\\girlslike_krea2_lyf_am_3e-4_lokrfull_f24_2026-09-15_20-58-30-save-1120-28-0.safetensors",
+        "lora_9": "None"
+      }
+    },
+    {
+      "id": 87,
+      "type": "UNETLoader",
+      "pos": [
+        4952.4296735749995,
+        -1288.8627805371505
+      ],
+      "size": [
+        310.625,
+        86
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            508
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.26.0",
+        "Node name for S&R": "UNETLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "krea2_turbo_fp8_scaled.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "krea2_turbo_fp8_scaled.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 89,
+      "type": "VAELoader",
+      "pos": [
+        4957.3092358699305,
+        -958.4546842811135
+      ],
+      "size": [
+        270,
+        62
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            510
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.26.0",
+        "Node name for S&R": "VAELoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "Wan2.1_VAE.pth"
+      ],
+      "widgets_values_named": {
+        "vae_name": "Wan2.1_VAE.pth"
+      }
+    },
+    {
+      "id": 88,
+      "type": "CLIPLoader",
+      "pos": [
+        4959.390343245418,
+        -1132.7439310014663
+      ],
+      "size": [
+        270,
+        114
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            509,
+            511
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.26.0",
+        "Node name for S&R": "CLIPLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "qwen3vl_4b_bf16.safetensors",
+        "krea2",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_4b_bf16.safetensors",
+        "type": "krea2",
+        "device": "default"
+      }
+    },
+    {
+      "id": 90,
+      "type": "EmptyLatentImage",
+      "pos": [
+        4957.9527674112305,
+        -826.2703053043447
+      ],
+      "size": [
+        265.804761850196,
+        106
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 142
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 143
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            473
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.26.0",
+        "Node name for S&R": "EmptyLatentImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        960,
+        1280,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 960,
+        "height": 1280,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": 97,
+      "type": "SetNode",
+      "pos": [
+        4650.668083485113,
+        -695.1830615310841
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "INT",
+          "name": "INT",
+          "type": "INT",
+          "link": 140
+        }
+      ],
+      "outputs": [
+        {
+          "label": "INT",
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            143
+          ]
+        }
+      ],
+      "title": "Set_height",
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "SetNode",
+        "previousName": "height",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "height"
+      ],
+      "widgets_values_named": {
+        "Constant": "height"
+      },
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 95,
+      "type": "easy string",
+      "pos": [
+        7082.704010665723,
+        -872.7865359807656
+      ],
+      "size": [
+        314.76425756495246,
+        62.97391654842886
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "string",
+          "type": "STRING",
+          "links": [
+            138,
+            512
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "450b1ce4ce43b2280521c87f5fa388a898fb2ad2",
+        "Node name for S&R": "easy string",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "F:\\AI\\kohya_train\\LiuYifei\\flux2"
+      ],
+      "widgets_values_named": {
+        "value": "F:\\AI\\kohya_train\\LiuYifei\\flux2"
+      }
+    },
+    {
+      "id": 86,
+      "type": "SaveImage",
+      "pos": [
+        9151.711355990514,
+        -1069.6738750608624
+      ],
+      "size": [
+        582.6009623678074,
+        670.0413412138093
+      ],
+      "flags": {},
+      "order": 40,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 129
+        },
+        {
+          "label": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.59",
+        "Node name for S&R": "SaveImage",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "filename_prefix": true
+          },
+          "version": "7.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "krea2t/lyf/loras_plot_"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "krea2t/lyf/loras_plot_"
+      }
+    },
+    {
+      "id": 102,
+      "type": "AdaFaceIdentitySimilarity",
+      "pos": [
+        7496.384911849737,
+        -688.8097899657706
+      ],
+      "size": [
+        317.843359375,
+        422
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 514
+        },
+        {
+          "name": "reference_dir",
+          "type": "STRING",
+          "widget": {
+            "name": "reference_dir"
+          },
+          "link": 512
+        }
+      ],
+      "outputs": [
+        {
+          "name": "similarity",
+          "shape": 6,
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "name": "passed",
+          "shape": 6,
+          "type": "BOOLEAN",
+          "links": null
+        },
+        {
+          "name": "best_match",
+          "shape": 6,
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "json",
+          "shape": 6,
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "face_crop",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "report_text",
+          "shape": 6,
+          "type": "STRING",
+          "links": [
+            513
+          ]
+        }
+      ],
+      "properties": {
+        "ue_properties": {
+          "version": "8.0.2",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        },
+        "cnr_id": "comfyui-missing-tool",
+        "ver": "4d450bfa3f5bef1a32c3659c572615e5897f54b5",
+        "Node name for S&R": "AdaFaceIdentitySimilarity"
+      },
+      "widgets_values": [
+        "",
+        "./face_identity_cache",
+        5,
+        0.9,
+        0.3,
+        0.35,
+        0.035,
+        2.2,
+        true,
+        "IR-101 WebFace12M",
+        true,
+        false
+      ],
+      "widgets_values_named": {
+        "reference_dir": "",
+        "cache_dir": "./face_identity_cache",
+        "top_k": 5,
+        "pass_threshold": 0.9,
+        "outlier_threshold": 0.3,
+        "loo_threshold": 0.35,
+        "closeup_area_ratio": 0.035,
+        "closeup_expand": 2.2,
+        "clean_references": true,
+        "model": "IR-101 WebFace12M",
+        "auto_threshold": true,
+        "round_comparison": false
+      }
+    }
+  ],
+  "links": [
+    [
+      6,
+      10,
+      0,
+      11,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      99,
+      50,
+      1,
+      51,
+      0,
+      "IMAGE"
+    ],
+    [
+      103,
+      62,
+      0,
+      46,
+      0,
+      "INT"
+    ],
+    [
+      106,
+      46,
+      0,
+      51,
+      2,
+      "MISSED_XY_AXIS"
+    ],
+    [
+      107,
+      59,
+      0,
+      51,
+      1,
+      "MISSED_XY_AXIS"
+    ],
+    [
+      112,
+      80,
+      0,
+      73,
+      0,
+      "STRING"
+    ],
+    [
+      113,
+      82,
+      0,
+      73,
+      3,
+      "STRING"
+    ],
+    [
+      114,
+      81,
+      0,
+      73,
+      4,
+      "STRING"
+    ],
+    [
+      115,
+      74,
+      0,
+      73,
+      5,
+      "STRING"
+    ],
+    [
+      116,
+      75,
+      0,
+      73,
+      6,
+      "STRING"
+    ],
+    [
+      117,
+      83,
+      0,
+      73,
+      7,
+      "STRING"
+    ],
+    [
+      118,
+      78,
+      0,
+      73,
+      8,
+      "STRING"
+    ],
+    [
+      119,
+      77,
+      0,
+      73,
+      9,
+      "STRING"
+    ],
+    [
+      120,
+      71,
+      0,
+      73,
+      10,
+      "STRING"
+    ],
+    [
+      121,
+      84,
+      0,
+      73,
+      11,
+      "STRING"
+    ],
+    [
+      122,
+      70,
+      0,
+      73,
+      12,
+      "STRING"
+    ],
+    [
+      123,
+      68,
+      0,
+      73,
+      13,
+      "STRING"
+    ],
+    [
+      124,
+      72,
+      0,
+      73,
+      14,
+      "STRING"
+    ],
+    [
+      125,
+      76,
+      0,
+      73,
+      15,
+      "STRING"
+    ],
+    [
+      126,
+      69,
+      0,
+      73,
+      16,
+      "STRING"
+    ],
+    [
+      127,
+      85,
+      0,
+      79,
+      0,
+      "STRING"
+    ],
+    [
+      128,
+      73,
+      0,
+      79,
+      1,
+      "STRING"
+    ],
+    [
+      129,
+      51,
+      0,
+      86,
+      0,
+      "IMAGE"
+    ],
+    [
+      130,
+      79,
+      0,
+      10,
+      1,
+      "STRING"
+    ],
+    [
+      135,
+      92,
+      6,
+      93,
+      2,
+      "STRING"
+    ],
+    [
+      136,
+      93,
+      0,
+      94,
+      0,
+      "IMAGE"
+    ],
+    [
+      137,
+      50,
+      1,
+      92,
+      0,
+      "IMAGE"
+    ],
+    [
+      138,
+      95,
+      0,
+      92,
+      1,
+      "STRING"
+    ],
+    [
+      140,
+      99,
+      0,
+      97,
+      0,
+      "INT"
+    ],
+    [
+      141,
+      96,
+      0,
+      98,
+      0,
+      "INT"
+    ],
+    [
+      142,
+      98,
+      0,
+      90,
+      0,
+      "INT"
+    ],
+    [
+      143,
+      97,
+      0,
+      90,
+      1,
+      "INT"
+    ],
+    [
+      144,
+      100,
+      0,
+      93,
+      0,
+      "INT"
+    ],
+    [
+      145,
+      100,
+      0,
+      32,
+      0,
+      "INT"
+    ],
+    [
+      146,
+      94,
+      0,
+      51,
+      3,
+      "IMAGE"
+    ],
+    [
+      147,
+      32,
+      0,
+      94,
+      1,
+      "IMAGE"
+    ],
+    [
+      499,
+      50,
+      3,
+      51,
+      4,
+      "STRING"
+    ],
+    [
+      511,
+      88,
+      0,
+      10,
+      0,
+      "CLIP"
+    ],
+    [
+      508,
+      87,
+      0,
+      50,
+      0,
+      "MODEL"
+    ],
+    [
+      509,
+      88,
+      0,
+      50,
+      1,
+      "CLIP"
+    ],
+    [
+      63,
+      10,
+      0,
+      50,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      62,
+      11,
+      0,
+      50,
+      3,
+      "CONDITIONING"
+    ],
+    [
+      473,
+      90,
+      0,
+      50,
+      4,
+      "LATENT"
+    ],
+    [
+      510,
+      89,
+      0,
+      50,
+      5,
+      "VAE"
+    ],
+    [
+      93,
+      59,
+      0,
+      50,
+      6,
+      "MISSED_XY_AXIS"
+    ],
+    [
+      94,
+      46,
+      0,
+      50,
+      7,
+      "MISSED_XY_AXIS"
+    ],
+    [
+      512,
+      95,
+      0,
+      102,
+      1,
+      "STRING"
+    ],
+    [
+      513,
+      102,
+      5,
+      32,
+      2,
+      "STRING"
+    ],
+    [
+      514,
+      50,
+      1,
+      102,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.5848809769116152,
+      "offset": [
+        -3211.818097977924,
+        481.10663120006933
+      ]
+    },
+    "frontendVersion": "1.59.6",
+    "ue_links": [],
+    "links_added_by_ue": [],
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "extensions": {
+    "seed_widgets": {
+      "50": 0,
+      "62": 4
+    },
+    "widget_idx_map": {
+      "50": {
+        "seed": 0,
+        "sampler_name": 4,
+        "scheduler": 5
+      },
+      "62": {
+        "seed": 4
+      }
+    }
+  },
+  "version": 0.4,
+  "seed_widgets": {
+    "50": 0,
+    "62": 4
+  }
+}

@@ -2,14 +2,31 @@ import os
 import json
 import hashlib
 import threading
+from functools import lru_cache
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+from tempfile import TemporaryDirectory
 import numpy as np
 import torch
+from torch import nn
 import face_recognition
 import onnxruntime as ort
 from PIL import Image
 from insightface import model_zoo
 from insightface.app import FaceAnalysis
 from insightface.utils.storage import ensure_available
+
+
+def _topk_outputs(results, names, technology, model):
+    outputs = tuple([row[index] for row in results] for index in range(len(names)))
+    reports = outputs[names.index("report_text")]
+    details = outputs[names.index("result_json")]
+    for index, report in enumerate(reports):
+        reports[index] = f"{technology}\n{report}"
+        payload = json.loads(details[index])
+        payload.update(technology=technology, recognition_model=model, scoring_mode="TopK")
+        details[index] = json.dumps(payload, ensure_ascii=False, indent=2)
+    return outputs
 
 
 class FaceRecSimilarityTopK:
@@ -306,13 +323,17 @@ class FaceRecSimilarityTopK:
                    if torch.is_tensor(image) and image.ndim >= 4
                    else self._run_single(image, source_dir, cache_dir, top_k)
                    for index in range(len(batch))]
-        return tuple([result[output] for result in results] for output in range(7))
+        return _topk_outputs(results, self.RETURN_NAMES, "dlib", "face_recognition 128D")
 
 
 
 class InsightFaceSimilarityTopK:
 
     _app = None
+    technology = "ArcFace"
+    report_model = "ResNet-50 WebFace600K"
+    backend = "insightface_arcface"
+    model_name = "buffalo_l"
     OUTPUT_IS_LIST = (True, True, True, True, True, True, True)
 
     @classmethod
@@ -401,6 +422,9 @@ class InsightFaceSimilarityTopK:
     def load_cache(self, path):
         return np.load(path)
 
+    def reference_cache_path(self, cache_dir, path):
+        return os.path.join(cache_dir, os.path.basename(path) + ".npy")
+
     def save_cache(self, path, emb):
         np.save(path, emb)
 
@@ -458,7 +482,7 @@ class InsightFaceSimilarityTopK:
         # -------------------------
         for f in files:
             path = os.path.join(source_dir, f)
-            cache_path = os.path.join(cache_dir, f + ".npy")
+            cache_path = self.reference_cache_path(cache_dir, path)
 
             if os.path.exists(cache_path):
                 emb = self.load_cache(cache_path)
@@ -532,8 +556,8 @@ class InsightFaceSimilarityTopK:
             "topk": topk_struct,
             "topk_paths": topk_paths,
 
-            "backend": "insightface_arcface",
-            "model": "buffalo_l"
+            "backend": self.backend,
+            "model": self.model_name
         }
 
         json_str = json.dumps(result, ensure_ascii=False, indent=2)
@@ -572,7 +596,7 @@ class InsightFaceSimilarityTopK:
                 reason = str(exc)
                 results.append((0.0, 0.0, 0.0, 0.0, "", f"[WARNING] {reason}",
                                 json.dumps({"error": reason}, ensure_ascii=False)))
-        return tuple([result[output] for result in results] for output in range(7))
+        return _topk_outputs(results, self.RETURN_NAMES, self.technology, self.report_model)
 
 
 class HybridFaceSimilarityTopK:
@@ -921,14 +945,15 @@ class HybridFaceSimilarityTopK:
                 reason = str(exc)
                 results.append((0.0, 0.0, 0.0, 0.0, 0.0, "", f"[WARNING] {reason}",
                                 json.dumps({"error": reason}, ensure_ascii=False)))
-        return tuple([result[output] for result in results] for output in range(8))
+        return _topk_outputs(results, self.RETURN_NAMES, "dlib + ArcFace",
+                             "face_recognition 128D + ResNet-50 WebFace600K")
 
 
 class FaceIdentitySimilarity:
     """Compare ComfyUI images with an identity centroid made from reference photos.
 
     The InsightFace application is process-wide and initialized lazily, so loading
-    this node repeatedly does not reload the antelopev2 ONNX models.
+    this node repeatedly does not reload the selected ONNX models.
     """
 
     _app = None
@@ -936,7 +961,13 @@ class FaceIdentitySimilarity:
     OUTPUT_IS_LIST = (True, True, True, True, False, True)
     _app_lock = threading.Lock()
     _inference_lock = threading.Lock()
-    MODEL_NAME = "antelopev2"
+    technology = "ArcFace"
+    report_model = "ResNet-50 WebFace600K"
+    MODEL_NAME = "buffalo_l"
+    MODEL_FILES = {
+        "buffalo_l": ("w600k_r50.onnx", "det_10g.onnx"),
+        "antelopev2": ("glintr100.onnx", "scrfd_10g_bnkps.onnx"),
+    }
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -973,16 +1004,17 @@ class FaceIdentitySimilarity:
                     # Deliberately do not fall back to CPU: this node requires CUDA.
                     # InsightFace 1.0.1 creates an ONNX session for every file before
                     # applying allowed_modules. Build a minimal FaceAnalysis object
-                    # directly so auxiliary antelopev2 sessions can neither alter
+                    # directly so auxiliary sessions can neither alter
                     # provider selection nor consume resources during initialization.
                     model_dir = ensure_available("models", cls.MODEL_NAME, root="~/.insightface")
+                    recognition, detection = cls.MODEL_FILES[cls.MODEL_NAME]
                     model_files = {
-                        "recognition": os.path.join(model_dir, "glintr100.onnx"),
-                        "detection": os.path.join(model_dir, "scrfd_10g_bnkps.onnx"),
+                        "recognition": os.path.join(model_dir, recognition),
+                        "detection": os.path.join(model_dir, detection),
                     }
                     for model_path in model_files.values():
                         if not os.path.isfile(model_path):
-                            raise RuntimeError("Missing antelopev2 model: " + model_path)
+                            raise RuntimeError(f"Missing {cls.MODEL_NAME} model: " + model_path)
 
                     # Load recognition first. This is the session that produces the
                     # required 512D identity embedding.
@@ -993,13 +1025,13 @@ class FaceIdentitySimilarity:
                         for task in ("recognition", "detection")
                     }
                     if any(model is None for model in models.values()):
-                        raise RuntimeError("Could not construct antelopev2 detection/recognition models")
+                        raise RuntimeError(f"Could not construct {cls.MODEL_NAME} detection/recognition models")
                     app = FaceAnalysis.__new__(FaceAnalysis)
                     app.model_dir = model_dir
                     app.models = models
                     app.det_model = models["detection"]
                     app.prepare(ctx_id=0, det_size=(640, 640))
-                    # Some antelopev2 auxiliary heads (notably landmark_3d_68)
+                    # Some auxiliary heads (notably landmark_3d_68)
                     # legitimately run on CPU when their graph contains operators
                     # unsupported by the installed CUDA EP. They are not used to
                     # produce the identity embedding. Enforce CUDA only for the two
@@ -1012,7 +1044,7 @@ class FaceIdentitySimilarity:
                         providers = session.get_providers() if session is not None else []
                         if not providers or providers[0] != "CUDAExecutionProvider":
                             raise RuntimeError(
-                                f"antelopev2 model '{model_name}' did not initialize on CUDA "
+                                f"{cls.MODEL_NAME} model '{model_name}' did not initialize on CUDA "
                                 f"(active providers: {providers})."
                             )
                     cls._app = app
@@ -1063,6 +1095,9 @@ class FaceIdentitySimilarity:
         return (max(0, int(cx - half_w)), max(0, int(cy - half_h)),
                 min(width, int(cx + half_w)), min(height, int(cy + half_h)))
 
+    def face_embedding(self, rgb, face):
+        return self.normalize(getattr(face, "normed_embedding", None))
+
     def embedding_and_crop(self, app, rgb, area_ratio, expand):
         h, w = rgb.shape[:2]
         faces = self.detect_faces(app, rgb)
@@ -1076,13 +1111,13 @@ class FaceIdentitySimilarity:
         crop_box = self.expanded_box(face.bbox, w, h, expand)
         crop = rgb[crop_box[1]:crop_box[3], crop_box[0]:crop_box[2]]
 
-        embedding = self.normalize(getattr(face, "normed_embedding", None))
+        embedding = self.face_embedding(rgb, face)
         rescued = False
         if small_face and crop.size:
             rescue_faces = self.detect_faces(app, crop)
             rescue_face = self.largest_face(rescue_faces)
             if rescue_face is not None:
-                embedding = self.normalize(getattr(rescue_face, "normed_embedding", None))
+                embedding = self.face_embedding(crop, rescue_face)
                 rescued = embedding is not None
         if embedding is None or embedding.shape != (512,):
             return None, crop, {"detected": True, "closeup_rescue": rescued}
@@ -1091,10 +1126,14 @@ class FaceIdentitySimilarity:
             "face_area_ratio": float((fw * fh) / max(1.0, w * h)),
         }
 
+    @property
+    def cache_model_key(self):
+        return self.MODEL_NAME
+
     def cached_reference(self, app, path, cache_dir, area_ratio, expand):
         stat = os.stat(path)
         cache_identity = (
-            os.path.abspath(path), stat.st_mtime_ns, stat.st_size, self.MODEL_NAME,
+            os.path.abspath(path), stat.st_mtime_ns, stat.st_size, self.cache_model_key,
             float(area_ratio), float(expand), 512,
         )
         key = hashlib.sha1(repr(cache_identity).encode("utf-8")).hexdigest()
@@ -1130,7 +1169,7 @@ class FaceIdentitySimilarity:
 
     def run(self, image, reference_dir, cache_dir, top_k, pass_threshold,
             outlier_threshold, loo_threshold, closeup_area_ratio,
-            closeup_expand, clean_references):
+            closeup_expand, clean_references, *, auto_coverage=None, round_comparison=False):
         if not os.path.isdir(reference_dir):
             raise RuntimeError("reference_dir not found: " + str(reference_dir))
         os.makedirs(cache_dir, exist_ok=True)
@@ -1151,6 +1190,20 @@ class FaceIdentitySimilarity:
         if not records:
             raise RuntimeError("No valid face embeddings in reference_dir")
         removed = []
+        threshold_settings = {}
+        threshold_lines = []
+        all_references = records
+        if auto_coverage is not None or round_comparison:
+            round_centers, reference_scores = _adaface_leave_one_out(records)
+        if auto_coverage is not None:
+            clean_references = False
+            valid_count = len(records)
+            records, pass_threshold, ranking = _select_adaface_references(records, reference_scores, auto_coverage)
+            threshold_lines.append(f"Auto threshold ({len(records)}/{valid_count}): {pass_threshold:.4f}")
+            threshold_settings = {"threshold_mode": "auto", "reference_coverage": auto_coverage,
+                                  "threshold_rank": len(records), "valid_reference_count": valid_count,
+                                  "centroid_references": [r["name"] for r in records],
+                                  "reference_ranking": ranking}
         if clean_references:
             records, removed = self.clean_embeddings(records, outlier_threshold, loo_threshold)
         if not records:
@@ -1184,6 +1237,16 @@ class FaceIdentitySimilarity:
                                   "topk": [{"rank": rank, "name": name, "similarity": score}
                                            for rank, (name, score) in enumerate(selected_topk, 1)],
                                   **meta})
+            if round_comparison and emb is not None:
+                image_scores = np.clip(round_centers @ emb / np.linalg.norm(emb), -1, 1)
+                per_image[-1]["round_comparison"] = {
+                    "min": float(image_scores.min()), "max": float(image_scores.max()),
+                    "rounds": [
+                        {"held_out_reference": ref["name"], "reference_score": float(ref_score),
+                         "image_score": float(image_score)}
+                        for ref, ref_score, image_score in zip(all_references, reference_scores, image_scores)
+                    ],
+                }
             pil = Image.fromarray(crop).convert("RGB")
             pil.thumbnail((256, 256), Image.Resampling.LANCZOS)
             canvas = Image.new("RGB", (256, 256))
@@ -1198,24 +1261,33 @@ class FaceIdentitySimilarity:
                 "removed_by_cleaning": removed,
                 "skipped": skipped,
                 "model": self.MODEL_NAME,
+                "technology": self.technology,
+                "recognition_model": self.report_model,
+                "scoring_mode": "Identity Centroid",
                 "embedding_dimensions": 512,
                 "similarity_metric": "cosine",
                 "settings": {
                     "top_k": int(top_k), "pass_threshold": pass_threshold,
                     "outlier_threshold": outlier_threshold,
                     "loo_threshold": loo_threshold, "clean_references": clean_references,
+                    **threshold_settings,
                 },
                 **item,
             }
             per_json.append(json.dumps(payload, ensure_ascii=False, indent=2))
             if "error" in item:
                 per_reports.append(
-                    f"Similarity: 0.0000\nPassed: False\n\n{item['error']}"
+                    "\n".join(["Similarity: 0.0000", "Passed: False", *threshold_lines, "", item["error"]])
                 )
                 continue
+            round_lines = []
+            if "round_comparison" in item:
+                stats = item["round_comparison"]
+                round_lines.append(f"Round max: {stats['max']:.4f} | min: {stats['min']:.4f}")
             report_lines = [
                 f"Similarity: {item['similarity']:.4f}",
                 f"Passed: {item['passed']}",
+                *threshold_lines, *round_lines,
                 f"Top1 Similarity: {item['best_match_similarity']:.4f}",
                 f"Top{int(top_k)} Avg Similarity: {item['topk_avg_similarity']:.4f}",
                 "",
@@ -1234,5 +1306,310 @@ class FaceIdentitySimilarity:
             [item["best_match"] for item in per_image],
             per_json,
             torch.from_numpy(np.stack(crops)),
-            per_reports,
+            [f"{self.technology}\n{report}"
+             for report in per_reports],
         )
+
+
+# IR backbones adapted from https://github.com/mk-minchul/AdaFace
+# MIT License
+#
+# Copyright (c) 2022 Minchul Kim
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+class BasicBlockIR(nn.Module):
+    """ BasicBlock for IRNet
+    """
+    def __init__(self, in_channel, depth, stride):
+        super(BasicBlockIR, self).__init__()
+        if in_channel == depth:
+            self.shortcut_layer = nn.MaxPool2d(1, stride)
+        else:
+            self.shortcut_layer = nn.Sequential(
+                nn.Conv2d(in_channel, depth, (1, 1), stride, bias=False),
+                nn.BatchNorm2d(depth))
+        self.res_layer = nn.Sequential(
+            nn.BatchNorm2d(in_channel),
+            nn.Conv2d(in_channel, depth, (3, 3), (1, 1), 1, bias=False),
+            nn.BatchNorm2d(depth),
+            nn.PReLU(depth),
+            nn.Conv2d(depth, depth, (3, 3), stride, 1, bias=False),
+            nn.BatchNorm2d(depth))
+
+    def forward(self, x):
+        shortcut = self.shortcut_layer(x)
+        res = self.res_layer(x)
+
+        return res + shortcut
+
+
+class AdaFaceIR(nn.Module):
+    def __init__(self, blocks):
+        super().__init__()
+        self.input_layer = nn.Sequential(
+            nn.Conv2d(3, 64, 3, padding=1, bias=False), nn.BatchNorm2d(64), nn.PReLU(64)
+        )
+        layers = []
+        channels = 64
+        for depth, count in zip((64, 128, 256, 512), blocks):
+            layers.append(BasicBlockIR(channels, depth, stride=2))
+            layers.extend(BasicBlockIR(depth, depth, stride=1) for _ in range(count - 1))
+            channels = depth
+        self.body = nn.Sequential(*layers)
+        self.output_layer = nn.Sequential(
+            nn.BatchNorm2d(512), nn.Dropout(0.4), nn.Flatten(),
+            nn.Linear(512 * 7 * 7, 512), nn.BatchNorm1d(512, affine=False),
+        )
+
+    def forward(self, x):
+        features = self.output_layer(self.body(self.input_layer(x)))
+        return features / features.norm(dim=1, keepdim=True)
+
+
+_ADAFACE_DEFAULT = "IR-101 WebFace12M"
+_ADAFACE_MODELS = {
+    _ADAFACE_DEFAULT: (
+        "adaface_ir101_webface12m.safetensors", (3, 13, 30, 3),
+        "https://huggingface.co/minchul/cvlface_adaface_ir101_webface12m/resolve/092fb3c/model.safetensors",
+        "2ea535a43877bd3de8091903935c783ce335be66a9f8917fae9a7a18ae4bbf56",
+    ),
+    "IR-50 WebFace4M": (
+        "adaface_ir50_webface4m.ckpt", (3, 4, 14, 3),
+        "https://huggingface.co/minchul/cvlface_adaface_ir50_webface4m/resolve/60a65befbcf7e19284c4f3ac730f56867ed29594/pretrained_model/model.pt",
+        "43bd2d570584d95d4a17ce81f26449034c45dbeed750afcab651872abc0e1496",
+    ),
+}
+
+
+class AdaFaceEncoder:
+    def __init__(self, checkpoint: Path, model, provider: str = 'auto'):
+        if not checkpoint.is_file():
+            raise FileNotFoundError(f'AdaFace checkpoint missing: {checkpoint}')
+        self.device = 'cuda' if provider != 'cpu' and torch.cuda.is_available() else 'cpu'
+        self.model = AdaFaceIR(_ADAFACE_MODELS[model][1])
+        if checkpoint.suffix == ".safetensors":
+            from safetensors.torch import load_file
+
+            state = load_file(str(checkpoint))
+            state = {k.removeprefix("model.").removeprefix("net."): v for k, v in state.items()}
+            self.input_color = "RGB"
+        else:
+            data = torch.load(checkpoint, map_location="cpu", weights_only=True)
+            self.input_color = data.get("input_color", "BGR")
+            if self.input_color not in {"RGB", "BGR"}:
+                raise ValueError("Unsupported AdaFace input color")
+            state = data.get("state_dict", data)
+            state = {k[6:]: v for k, v in state.items() if k.startswith("model.")}
+        self.model.load_state_dict(state, strict=True)
+        self.model.to(self.device).eval()
+        digest = hashlib.sha256()
+        with checkpoint.open('rb') as file:
+            for chunk in iter(lambda: file.read(1024 * 1024), b''):
+                digest.update(chunk)
+        backbone = model.split()[0].lower().replace("-", "")
+        self.signature = digest.hexdigest() + f':{backbone}-{self.input_color}-112-v1'
+
+    def encode(self, bgr, landmarks):
+        from insightface.utils.face_align import norm_crop
+        aligned = norm_crop(bgr, landmark=np.asarray(landmarks), image_size=112)
+        if self.input_color == 'RGB':
+            aligned = aligned[:, :, ::-1]
+        pixels = (aligned.astype(np.float32) / 255.0 - 0.5) / 0.5
+        tensor = torch.from_numpy(pixels.transpose(2, 0, 1).copy()).unsqueeze(0).to(self.device)
+        with torch.inference_mode():
+            feature = self.model(tensor)
+        vector = feature[0].cpu().numpy().astype(np.float32)
+        norm = np.linalg.norm(vector)
+        if not np.isfinite(vector).all() or norm == 0:
+            raise ValueError('Invalid AdaFace embedding')
+        return vector / norm
+
+
+@lru_cache(maxsize=1)
+def _load_adaface_encoder(path, size, mtime_ns, model):
+    return AdaFaceEncoder(path, model)
+
+
+class AdaFaceSimilarityTopK(InsightFaceSimilarityTopK):
+    technology = "AdaFace"
+    backend = "adaface"
+    model_name = "ir_50"
+    _app = None
+    _download_lock = threading.Lock()
+
+    @classmethod
+    def _ensure_checkpoint(cls, model):
+        import folder_paths
+
+        filename, _, url, sha256 = _ADAFACE_MODELS[model]
+        target = Path(folder_paths.models_dir) / "adaface" / filename
+        with cls._download_lock:
+            if target.is_file():
+                return target
+            target.parent.mkdir(parents=True, exist_ok=True)
+            print(f"[AdaFace] Downloading {model} to {target}", flush=True)
+            with TemporaryDirectory(dir=target.parent) as temp:
+                raw = Path(temp) / "model.pt"
+                try:
+                    torch.hub.download_url_to_file(url, str(raw), hash_prefix=sha256)
+                except Exception as exc:
+                    raise RuntimeError(f"AdaFace download failed ({target}): {exc}") from exc
+                if target.suffix == ".safetensors":
+                    os.replace(raw, target)
+                    return target
+                state = torch.load(raw, map_location="cpu", weights_only=True)
+                state = state.get("state_dict", state)
+                # CVLFace publishes RGB weights under the net.* prefix.
+                converted = {"model." + k.removeprefix("net."): v for k, v in state.items()}
+                ready = Path(temp) / filename
+                torch.save({"state_dict": converted, "input_color": "RGB"}, ready)
+                os.replace(ready, target)
+        return target
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        inputs = super().INPUT_TYPES()
+        inputs["required"].update({
+            "cache_dir": ("STRING", {"default": "./adaface_cache"}),
+        })
+        inputs["optional"] = {"model": (list(_ADAFACE_MODELS), {"default": _ADAFACE_DEFAULT})}
+        return inputs
+
+    @classmethod
+    def get_app(cls):
+        if cls._app is None:
+            app = FaceAnalysis(name="buffalo_l", allowed_modules=["detection"])
+            app.prepare(ctx_id=0, det_size=(640, 640))
+            cls._app = app
+        return cls._app
+
+    @classmethod
+    def get_encoder(cls, model):
+        checkpoint = cls._ensure_checkpoint(model)
+        stat = checkpoint.stat()
+        return _load_adaface_encoder(checkpoint, stat.st_size, stat.st_mtime_ns, model)
+
+    def run(self, image, source_dir, cache_dir, top_k, model=_ADAFACE_DEFAULT):
+        self.report_model = model
+        self.model_name = model
+        self.encoder = self.get_encoder(model)
+        return super().run(image, source_dir, cache_dir, top_k)
+
+    def get_embedding(self, app, img):
+        bgr = np.ascontiguousarray(img[:, :, :3][:, :, ::-1])
+        faces = app.get(bgr)
+        face = max(faces, default=None, key=lambda f:
+                   max(0, int(f.bbox[2] - f.bbox[0])) * max(0, int(f.bbox[3] - f.bbox[1])))
+        if face is None or face.kps is None:
+            return None
+        return self.encoder.encode(bgr, face.kps)
+
+    def cosine(self, a, b):
+        return float(np.clip(np.dot(a, b), -1, 1))
+
+    def reference_cache_path(self, cache_dir, path):
+        path = Path(path).resolve()
+        stat = path.stat()
+        key = (str(path), stat.st_size, stat.st_mtime_ns, self.encoder.signature, 640)
+        return Path(cache_dir) / (hashlib.sha256(repr(key).encode()).hexdigest() + ".npy")
+
+    def save_cache(self, path, emb):
+        with NamedTemporaryFile(dir=path.parent, delete=False) as temp:
+            temp_path = Path(temp.name)
+        try:
+            with temp_path.open("wb") as output:
+                np.save(output, emb, allow_pickle=False)
+            os.replace(temp_path, path)
+        finally:
+            temp_path.unlink(missing_ok=True)
+
+def _adaface_leave_one_out(records):
+    if len(records) < 2:
+        raise ValueError("Leave-one-out scoring needs at least two valid reference images.")
+    embeddings = np.stack([r["embedding"] for r in records]).astype(np.float64)
+    remaining = embeddings.sum(axis=0) - embeddings
+    norms = np.linalg.norm(remaining, axis=1)
+    if np.any(norms < 1e-12):
+        raise ValueError("Cannot calculate a leave-one-out reference centroid.")
+    scores = np.einsum("ij,ij->i", embeddings, remaining) / (norms * np.linalg.norm(embeddings, axis=1))
+    return remaining / norms[:, None], np.clip(scores, -1, 1)
+
+
+def _select_adaface_references(records, scores, coverage):
+    from decimal import Decimal
+    from math import ceil
+
+    if not 0 < coverage <= 1:
+        raise ValueError("Auto threshold requires reference coverage in (0, 1], e.g. 0.80.")
+    rank = ceil(Decimal(str(coverage)) * len(records))
+    # Records arrive in filename order; preserve that order on tied scores.
+    order = np.argsort(-scores, kind="stable")
+    ranking = [
+        {"rank": position, "held_out_reference": records[i]["name"],
+         "reference_score": float(scores[i]), "in_centroid": position <= rank}
+        for position, i in enumerate(order, 1)
+    ]
+    return [records[i] for i in order[:rank]], ranking[rank - 1]["reference_score"], ranking
+
+
+class AdaFaceIdentitySimilarity(FaceIdentitySimilarity):
+    technology = "AdaFace"
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        inputs = super().INPUT_TYPES()
+        inputs["optional"] = {"model": (list(_ADAFACE_MODELS), {"default": _ADAFACE_DEFAULT})}
+        inputs["optional"]["auto_threshold"] = ("BOOLEAN", {
+            "default": False, "label_on": "Auto (coverage)", "label_off": "Manual (score)",
+            "tooltip": "Auto ranks references by leave-one-out similarity and builds the centroid from the selected fraction.",
+        })
+        inputs["optional"]["round_comparison"] = ("BOOLEAN", {
+            "default": False,
+            "tooltip": "Score the input and each held-out reference against the same remaining references.",
+        })
+        inputs["required"]["pass_threshold"][1]["tooltip"] = (
+            "Manual: minimum cosine similarity. Auto: fraction of valid references used for the centroid, e.g. 0.80."
+        )
+        return inputs
+
+    @classmethod
+    def get_app(cls):
+        return AdaFaceSimilarityTopK.get_app()
+
+    @property
+    def cache_model_key(self):
+        return self.encoder.signature
+
+    def face_embedding(self, rgb, face):
+        if face.kps is None:
+            return None
+        bgr = np.ascontiguousarray(rgb[:, :, :3][:, :, ::-1])
+        return self.encoder.encode(bgr, face.kps)
+
+    def run(self, image, reference_dir, cache_dir, top_k, pass_threshold,
+            outlier_threshold, loo_threshold, closeup_area_ratio, closeup_expand,
+            clean_references, model=_ADAFACE_DEFAULT, auto_threshold=False, round_comparison=False):
+        self.encoder = AdaFaceSimilarityTopK.get_encoder(model)
+        self.report_model = model
+        self.MODEL_NAME = model
+        return super().run(image, reference_dir, cache_dir, top_k, pass_threshold,
+                           outlier_threshold, loo_threshold, closeup_area_ratio,
+                           closeup_expand, clean_references,
+                           auto_coverage=pass_threshold if auto_threshold else None,
+                           round_comparison=round_comparison)
