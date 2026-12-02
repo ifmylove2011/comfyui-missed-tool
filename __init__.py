@@ -4,14 +4,12 @@ from .img_load import LoadImageA
 from .text_file_save import TxtSave, TextSplitToList, TextRegexSelector
 from .image_process import ScaleMultilplePixels, ImageSharpnessCheck
 from .lora_merge import LoraLoader, LoraSaver, LoraMerger
-from .girlslike_lora import GirlsLikeLoraLoader
 from .image_fill_rm import ColorImageFillRm
 from .face_tilt_check import FaceTiltAndAreaNode, FacePastePositionCalculator
 from .face_similarity_check import AdaFaceIdentitySimilarity, AdaFaceSimilarityTopK, FaceRecSimilarityTopK, InsightFaceSimilarityTopK, HybridFaceSimilarityTopK, FaceIdentitySimilarity
 from .xy_plot import NODE_CLASS_MAPPINGS as XY_NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS as XY_NODE_DISPLAY_NAME_MAPPINGS
 
 NODE_CLASS_MAPPINGS = {
-    "GirlsLikeLoraLoader": GirlsLikeLoraLoader,
     "TrimBG": TrimBG,
     "TrimBGAdvanced": TrimBGAdvanced,
     "ColorImageFillRm": ColorImageFillRm,
@@ -36,7 +34,6 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "GirlsLikeLoraLoader": "GirlsLike LoRA 按人名加载",
     "TrimBG": "TrimBG",
     "TrimBGAdvanced": "TrimBG Advanced",
     "ColorImageFillRm": "Color Image Fill Rm",

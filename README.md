@@ -18,7 +18,6 @@ The plugin also imports MediaPipe at startup. Its face geometry nodes require a 
 
 ## Table of contents
 
-- [GirlsLike LoRA 按人名加载](#girlslike-lora-按人名加载)
 - [XY Plot for Z-Image / Krea 2](#xy-plot-for-z-image--krea-2)
 - [Image Queue Loader](#imagequeueloader)
 - [Text Regex Selector](#text-regex-selector)
@@ -32,16 +31,6 @@ The plugin also imports MediaPipe at startup. Its face geometry nodes require a 
 - [LoRA Merge](#loramerge)
 - [Color Image Fill/Remove](#colorimagefillrm)
 - [Face Similarity Check](#facesimilaritycheck)
-
-## GirlsLike LoRA 按人名加载
-
-在 `missed-tool` 分类添加 **GirlsLike LoRA 按人名加载**。连接 `MODEL`，选择基础模型和人物，调整 `strength_model`，将输出的 `MODEL` 接到采样器。需要加载文本编码器权重时连接可选的 `CLIP`，并使用输出的 `CLIP` 编码提示词；未连接时 `strength_clip` 不生效。
-
-节点扫描 ComfyUI 的 `loras` 路径（含子目录和额外配置的路径），仅列出本地文件。支持 `girlslike_krea2_ch.safetensors`、`girlslike_zi_ch.safetensors`，以及图库中的 `girlslikezit_`、`girlslikeqweni_`、`girlslikeflux_` 前缀。先选择基础模型，再选择人物；基础模型选项用于筛选文件，输入的 MODEL 必须由工作流提供对应模型。
-
-人物显示为 `ChenHong | 陈红 [ch] — 文件路径`。`ch1` 等数字版本和不同子目录中的文件分别列出；未登记的缩写直接显示缩写。`lora_name` 输出实际选中的相对文件路径。没有匹配文件时会显示提示，执行时给出错误。
-
-`girlslike_names.json` 保存从图库 `GLOBAL_NAME_MAP` 提取的 173 条映射，可直接编辑以添加人物，不需要运行图库程序。添加 LoRA 后刷新节点定义（或重启 ComfyUI 并刷新页面）；修改人名映射后重启 ComfyUI。
 
 ## XY Plot for Z-Image / Krea 2
 
